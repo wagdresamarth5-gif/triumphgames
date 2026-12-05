@@ -167,6 +167,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     <div class="grid grid-cols-2 gap-4"><div><label class="l">Start date</label><input id="b_date" type="date" class="inp" required></div><div><label class="l">Number of days</label><input id="b_days" type="number" min="1" max="30" value="1" class="inp" required></div></div>
     <div><label class="l">Your name</label><input id="b_name" class="inp" required autocomplete="name"></div>
     <div><label class="l">Phone number</label><input id="b_phone" type="tel" inputmode="tel" class="inp" required autocomplete="tel" pattern="[0-9+ ]{10,14}" title="Enter a 10 digit phone number"></div>
+    <div><label class="l">Email ID</label><input id="b_email" type="email" class="inp" required autocomplete="email" placeholder="you@example.com"></div>
     <div><label class="l">Delivery address</label><textarea id="b_addr" rows="2" class="inp" required placeholder="Flat, building, area, landmark"></textarea></div>
     <div id="b_sum" class="rounded-xl bg-paper border border-[#e4dfd6] p-4 text-sm"></div>
     <button class="btn-gold rounded-full py-3.5 text-sm">Confirm booking</button>
@@ -269,12 +270,12 @@ function sum(){const c=calc();$('b_sum').innerHTML=c?`<div class="flex justify-b
 function sendEndpoint(b){const u=settings.endpoint||'';if(!u.startsWith('https://'))return;try{fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b)}).catch(()=>{})}catch(e){}}
 $('bClose').onclick=closeBook;$('stickyBook').onclick=()=>openBook(null,$('selDate').value);
 $('bForm').onsubmit=async e=>{e.preventDefault();const c=calc();if(!c)return;
-  const b={id:'TG'+Date.now().toString().slice(-6),gameId:c.g.id,gameName:c.g.name,date:$('b_date').value,days:c.d,rent:c.rent,deposit:c.dep,name:$('b_name').value.trim(),phone:$('b_phone').value.trim(),address:$('b_addr').value.trim(),status:'Pending',created:new Date().toISOString()};
+  const b={id:'TG'+Date.now().toString().slice(-6),gameId:c.g.id,gameName:c.g.name,date:$('b_date').value,days:c.d,rent:c.rent,deposit:c.dep,name:$('b_name').value.trim(),phone:$('b_phone').value.trim(),email:$('b_email').value.trim(),address:$('b_addr').value.trim(),status:'Pending',created:new Date().toISOString()};
   bookings.unshift(b);saveLocal();renderAll();sendEndpoint(b);
   try{ await fetch(API+'/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cleanBooking(b))}); }catch(err){}
   $('bForm').hidden=true;$('bDone').hidden=false;
   $('bDone').innerHTML=`<div class="text-center py-4"><p class="font-head font-bold text-2xl">Booking received</p><p class="text-sm text-[#4a463f] mt-2">Your booking ID is <b>${esc(b.id)}</b>. We will call you on ${esc(b.phone)} to confirm delivery.</p></div><div class="rounded-xl bg-paper border border-[#e4dfd6] p-4 text-sm"><p>Pay <b>${inr(c.rent+c.dep)}</b> on UPI to lock your slot:</p><p class="font-head font-bold text-xl mt-1">${esc(settings.upi)}</p><p class="text-xs text-[#6b665c] mt-2">The ${inr(c.dep)} deposit is refundable on return. Add ${esc(b.id)} as the payment note.</p></div><button type="button" id="bOk" class="btn-ink w-full rounded-full py-3 mt-4 text-sm">Done</button>`;
-  $('bOk').onclick=closeBook;$('b_name').value='';$('b_phone').value='';$('b_addr').value=''};
+  $('bOk').onclick=closeBook;$('b_name').value='';$('b_phone').value='';$('b_email').value='';$('b_addr').value=''};
 $('bList').onchange=async e=>{const b=bookings.find(x=>x.id===e.target.dataset.bs);if(b){b.status=e.target.value;saveLocal();renderAll();toast('Status updated'); try{await fetch(API+'/api/bookings/'+encodeURIComponent(b.id),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:b.status})});}catch(err){}}};
 $('bList').onclick=e=>{const id=e.target.dataset.bd;if(id)ask('Delete this booking?',async()=>{bookings=bookings.filter(x=>x.id!==id);saveLocal();renderAll();toast('Booking deleted'); try{await fetch(API+'/api/bookings/'+encodeURIComponent(id),{method:'DELETE'});}catch(err){}})};
 let authed=false,forceAdmin=false,view='dash';try{authed=sessionStorage.getItem('tg_admin')==='1'}catch(e){}
@@ -295,7 +296,7 @@ function renderAdmin(){
 function renderBookings(){const st=['Pending','Confirmed','Delivered','Returned','Cancelled'];
   $('bList').innerHTML=bookings.length?bookings.map(b=>`<div class="p-4 text-sm grid gap-2">
    <div class="flex justify-between gap-3 flex-wrap"><p class="font-semibold">${esc(b.id)} &middot; ${esc(b.gameName)}</p><p class="font-semibold">${inr(b.rent)} <span class="text-xs font-normal text-[#6b665c]">+ ${inr(b.deposit)} deposit</span></p></div>
-   <p class="text-[#4a463f]">${esc(b.name)} &middot; <a class="underline" href="tel:${esc(b.phone)}">${esc(b.phone)}</a></p>
+   <p class="text-[#4a463f]">${esc(b.name)} &middot; <a class="underline" href="tel:${esc(b.phone)}">${esc(b.phone)}</a> &middot; <a class="underline" href="mailto:${esc(b.email||'')}">${esc(b.email||'')}</a></p>
    <p class="text-xs text-[#6b665c]">${esc(fmtD(b.date))} for ${esc(b.days)} day(s) &middot; ${esc(b.address)}</p>
    <div class="flex gap-2 items-center"><select data-bs="${esc(b.id)}" class="inp !w-auto !py-2 text-xs">${st.map(s=>`<option ${s===b.status?'selected':''}>${s}</option>`).join('')}</select><button data-bd="${esc(b.id)}" class="rounded-full px-4 py-2 text-xs border border-red-200 text-red-700 bg-white">Delete</button></div></div>`).join(''):'<p class="p-8 text-center text-sm text-[#6b665c]">No bookings yet. New bookings from the website appear here.</p>'}
 function renderAll(){renderSite();renderAdmin();renderBookings();renderChat()}
