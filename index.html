@@ -71,7 +71,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
   <h2 class="font-head font-bold text-3xl md:text-4xl tracking-tight">How it works</h2>
   <div class="mt-8 grid md:grid-cols-3 gap-6">
     <div class="card p-6"><span class="font-head font-bold text-gold text-3xl">1</span><h3 class="font-head font-bold text-xl mt-3">Book on the website</h3><p class="text-sm text-[#4a463f] mt-2">Pick a game, a date and your delivery address here. We call you to confirm availability.</p></div>
-    <div class="card p-6"><span class="font-head font-bold text-gold text-3xl">2</span><h3 class="font-head font-bold text-xl mt-3">Pay deposit on UPI</h3><p class="text-sm text-[#4a463f] mt-2">Pay the refundable deposit to <b class="upi">our UPI ID</b>. Your slot is locked once we see it.</p></div>
+    <div class="card p-6"><span class="font-head font-bold text-gold text-3xl">2</span><h3 class="font-head font-bold text-gold text-3xl">2</h3><h3 class="font-head font-bold text-xl mt-3">Pay deposit on UPI</h3><p class="text-sm text-[#4a463f] mt-2">Pay the refundable deposit to <b class="upi">our UPI ID</b>. Your slot is locked once we see it.</p></div>
     <div class="card p-6"><span class="font-head font-bold text-gold text-3xl">3</span><h3 class="font-head font-bold text-xl mt-3">We deliver and pickup</h3><p class="text-sm text-[#4a463f] mt-2">The set arrives at your door and we collect it when your rental ends. Deposit returns after inspection.</p></div>
   </div>
   <div class="mt-8 bg-ink text-white rounded-2xl p-6 md:p-8"><h3 class="font-head font-bold text-xl">Rental rules</h3>
@@ -168,6 +168,22 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     <div><label class="l">Your name</label><input id="b_name" class="inp" required autocomplete="name"></div>
     <div><label class="l">Phone number</label><input id="b_phone" type="tel" inputmode="tel" class="inp" required autocomplete="tel" pattern="[0-9+ ]{10,14}" title="Enter a 10 digit phone number"></div>
     <div><label class="l">Email ID</label><input id="b_email" type="email" class="inp" required autocomplete="email" placeholder="you@example.com"></div>
+    <!-- EMAIL OTP START -->
+    <div>
+      <div class="flex gap-2">
+        <button type="button" id="sendOtpBtn" onclick="sendOTP()" class="btn-gold rounded-lg px-4 py-2.5 text-sm shrink-0">Send OTP</button>
+        <p id="otpMsg" class="text-xs mt-2"></p>
+      </div>
+      <div id="otpBox" hidden class="mt-3">
+        <label class="l">Enter OTP (sent on email)</label>
+        <div class="flex gap-2">
+          <input id="otpInput" type="text" maxlength="6" inputmode="numeric" placeholder="6-digit OTP" class="inp">
+          <button type="button" id="verifyOtpBtn" onclick="verifyOTP()" class="btn-ink rounded-lg px-4 py-2.5 text-sm shrink-0">Verify</button>
+        </div>
+      </div>
+      <p id="emailVerifiedMsg" hidden class="text-sm font-semibold mt-2" style="color:#2d5a1b">✅ Email Verified</p>
+    </div>
+    <!-- EMAIL OTP END -->
     <div><label class="l">Delivery address</label><textarea id="b_addr" rows="2" class="inp" required placeholder="Flat, building, area, landmark"></textarea></div>
     <div id="b_sum" class="rounded-xl bg-paper border border-[#e4dfd6] p-4 text-sm"></div>
     <button class="btn-gold rounded-full py-3.5 text-sm">Confirm booking</button>
@@ -190,11 +206,37 @@ const DEF=()=>[
  mk('g5','Ludo + Board Games Combo','ludo','Classic family and hostel favourites in one bag.',['Ludo','Snakes and Ladders','Dice'],200,500,'Board Games'),
  mk('g6','Party Games Combo','party','Poker, cards and board games together for bigger gatherings.',['Poker Set','Cards','Board Games'],550,1500,'Party Combo')];
 let games=[],bookings=[],chats=[],settings={},cat='All',editId=null,imgData='';
+let emailVerified=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=n=>'\u20B9'+Number(n||0).toLocaleString('en-IN');
 const cleanGame=g=>{const o={...g};delete o._id;delete o.__v;delete o.id;return o};
 const cleanBooking=b=>{const o={...b};delete o._id;delete o.__v;return o};
+// ===== OTP LOGIC =====
+async function sendOTP(){
+  const email=$('b_email').value.trim();
+  if(!email||!email.includes('@')){toast('Pehle sahi email daalo');return;}
+  const btn=$('sendOtpBtn'); btn.textContent='Sending...'; btn.disabled=true;
+  try{
+    const res=await fetch(API+'/api/send-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
+    const data=await res.json();
+    if(data.ok){ $('otpBox').hidden=false; $('otpMsg').textContent='OTP email pe bhej diya. Spam folder bhi check karo.'; $('otpMsg').style.color='green'; toast('OTP sent on email'); }
+    else { $('otpMsg').textContent='OTP nahi gaya: '+(data.error||'Try again'); $('otpMsg').style.color='red'; }
+  }catch(e){ $('otpMsg').textContent='Server se connect nahi ho raha. 1 min ruk ke try karo.'; $('otpMsg').style.color='red'; }
+  btn.textContent='Send OTP'; btn.disabled=false;
+}
+async function verifyOTP(){
+  const email=$('b_email').value.trim();
+  const otp=$('otpInput').value.trim();
+  if(!otp||otp.length!==6){toast('6 digit ka OTP daalo');return;}
+  try{
+    const res=await fetch(API+'/api/verify-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,otp})});
+    const data=await res.json();
+    if(data.ok){ emailVerified=true; $('otpBox').hidden=true; $('emailVerifiedMsg').hidden=false; $('b_email').readOnly=true; $('sendOtpBtn').disabled=true; $('sendOtpBtn').textContent='Verified ✅'; toast('Email Verified ✅'); }
+    else { $('otpMsg').textContent='Galat OTP hai. Dobara try karo.'; $('otpMsg').style.color='red'; }
+  }catch(e){ toast('Server error, dobara try karo'); }
+}
+function resetOTP(){ emailVerified=false; const eb=$('b_email'); if(eb) eb.readOnly=false; const sb=$('sendOtpBtn'); if(sb){sb.disabled=false; sb.textContent='Send OTP';} const ob=$('otpBox'); if(ob) ob.hidden=true; const vm=$('emailVerifiedMsg'); if(vm) vm.hidden=true; const om=$('otpMsg'); if(om) om.textContent=''; const oi=$('otpInput'); if(oi) oi.value=''; }
 async function load(){
   try{
     const [g,s,b]=await Promise.all([
@@ -262,6 +304,7 @@ function openBook(id,date){const av=games.filter(g=>g.available);if(!av.length){
   $('b_game').innerHTML=av.map(g=>`<option value="${esc(g.id)}">${esc(g.name)} - ${inr(g.price)}/day</option>`).join('');
   if(id&&av.some(g=>g.id===id))$('b_game').value=id;
   $('b_date').min=iso;$('b_date').value=date&&date>=iso?date:iso;$('b_days').value=1;
+  resetOTP();
   $('bForm').hidden=false;$('bDone').hidden=true;sum();$('bModal').hidden=false;document.body.style.overflow='hidden'}
 function closeBook(){$('bModal').hidden=true;document.body.style.overflow=''}
 function calc(){const g=games.find(x=>x.id===$('b_game').value);const d=Math.max(1,Math.min(30,Math.round(+$('b_days').value)||1));return g?{g,d,rent:g.price*d,dep:+g.deposit||0}:null}
@@ -270,12 +313,13 @@ function sum(){const c=calc();$('b_sum').innerHTML=c?`<div class="flex justify-b
 function sendEndpoint(b){const u=settings.endpoint||'';if(!u.startsWith('https://'))return;try{fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b)}).catch(()=>{})}catch(e){}}
 $('bClose').onclick=closeBook;$('stickyBook').onclick=()=>openBook(null,$('selDate').value);
 $('bForm').onsubmit=async e=>{e.preventDefault();const c=calc();if(!c)return;
-  const b={id:'TG'+Date.now().toString().slice(-6),gameId:c.g.id,gameName:c.g.name,date:$('b_date').value,days:c.d,rent:c.rent,deposit:c.dep,name:$('b_name').value.trim(),phone:$('b_phone').value.trim(),email:$('b_email').value.trim(),address:$('b_addr').value.trim(),status:'Pending',created:new Date().toISOString()};
+  if(!emailVerified){ toast('Pehle Email OTP Verify karo'); $('otpBox').hidden=false; return; }
+  const b={id:'TG'+Date.now().toString().slice(-6),gameId:c.g.id,gameName:c.g.name,date:$('b_date').value,days:c.d,rent:c.rent,deposit:c.dep,name:$('b_name').value.trim(),phone:$('b_phone').value.trim(),email:$('b_email').value.trim(),emailVerified:true,address:$('b_addr').value.trim(),status:'Pending',created:new Date().toISOString()};
   bookings.unshift(b);saveLocal();renderAll();sendEndpoint(b);
   try{ await fetch(API+'/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cleanBooking(b))}); }catch(err){}
   $('bForm').hidden=true;$('bDone').hidden=false;
   $('bDone').innerHTML=`<div class="text-center py-4"><p class="font-head font-bold text-2xl">Booking received</p><p class="text-sm text-[#4a463f] mt-2">Your booking ID is <b>${esc(b.id)}</b>. We will call you on ${esc(b.phone)} to confirm delivery.</p></div><div class="rounded-xl bg-paper border border-[#e4dfd6] p-4 text-sm"><p>Pay <b>${inr(c.rent+c.dep)}</b> on UPI to lock your slot:</p><p class="font-head font-bold text-xl mt-1">${esc(settings.upi)}</p><p class="text-xs text-[#6b665c] mt-2">The ${inr(c.dep)} deposit is refundable on return. Add ${esc(b.id)} as the payment note.</p></div><button type="button" id="bOk" class="btn-ink w-full rounded-full py-3 mt-4 text-sm">Done</button>`;
-  $('bOk').onclick=closeBook;$('b_name').value='';$('b_phone').value='';$('b_email').value='';$('b_addr').value=''};
+  $('bOk').onclick=closeBook;$('b_name').value='';$('b_phone').value='';$('b_email').value='';$('b_addr').value=''; resetOTP(); };
 $('bList').onchange=async e=>{const b=bookings.find(x=>x.id===e.target.dataset.bs);if(b){b.status=e.target.value;saveLocal();renderAll();toast('Status updated'); try{await fetch(API+'/api/bookings/'+encodeURIComponent(b.id),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:b.status})});}catch(err){}}};
 $('bList').onclick=e=>{const id=e.target.dataset.bd;if(id)ask('Delete this booking?',async()=>{bookings=bookings.filter(x=>x.id!==id);saveLocal();renderAll();toast('Booking deleted'); try{await fetch(API+'/api/bookings/'+encodeURIComponent(id),{method:'DELETE'});}catch(err){}})};
 let authed=false,forceAdmin=false,view='dash';try{authed=sessionStorage.getItem('tg_admin')==='1'}catch(e){}
@@ -296,7 +340,7 @@ function renderAdmin(){
 function renderBookings(){const st=['Pending','Confirmed','Delivered','Returned','Cancelled'];
   $('bList').innerHTML=bookings.length?bookings.map(b=>`<div class="p-4 text-sm grid gap-2">
    <div class="flex justify-between gap-3 flex-wrap"><p class="font-semibold">${esc(b.id)} &middot; ${esc(b.gameName)}</p><p class="font-semibold">${inr(b.rent)} <span class="text-xs font-normal text-[#6b665c]">+ ${inr(b.deposit)} deposit</span></p></div>
-   <p class="text-[#4a463f]">${esc(b.name)} &middot; <a class="underline" href="tel:${esc(b.phone)}">${esc(b.phone)}</a> &middot; <a class="underline" href="mailto:${esc(b.email||'')}">${esc(b.email||'')}</a></p>
+   <p class="text-[#4a463f]">${esc(b.name)} &middot; <a class="underline" href="tel:${esc(b.phone)}">${esc(b.phone)}</a> &middot; <a class="underline" href="mailto:${esc(b.email||'')}">${esc(b.email||'')}</a> ${b.emailVerified?'✅ Verified':''}</p>
    <p class="text-xs text-[#6b665c]">${esc(fmtD(b.date))} for ${esc(b.days)} day(s) &middot; ${esc(b.address)}</p>
    <div class="flex gap-2 items-center"><select data-bs="${esc(b.id)}" class="inp !w-auto !py-2 text-xs">${st.map(s=>`<option ${s===b.status?'selected':''}>${s}</option>`).join('')}</select><button data-bd="${esc(b.id)}" class="rounded-full px-4 py-2 text-xs border border-red-200 text-red-700 bg-white">Delete</button></div></div>`).join(''):'<p class="p-8 text-center text-sm text-[#6b665c]">No bookings yet. New bookings from the website appear here.</p>'}
 function renderAll(){renderSite();renderAdmin();renderBookings();renderChat()}
