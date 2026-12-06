@@ -221,8 +221,8 @@ const DEF=()=>[
  mk('g6','Party Games Combo','party','Poker, cards and board games together for bigger gatherings.',['Poker Set','Cards','Board Games'],550,1500,'Party Combo')];
 let games=[],bookings=[],chats=[],settings={},cat='All',editId=null,imgData='';
 let emailVerified=false;
-let cart=[]; // [{id, qty}]
-let cartMode=false; // true = booking from cart
+let cart=[];
+let cartMode=false;
 try{ cart = JSON.parse(localStorage.getItem('tg_cart')||'[]'); }catch(e){ cart=[]; }
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -261,8 +261,9 @@ function renderCart(){
   else{
     box.innerHTML=t.items.map(g=>`<div class="flex gap-3 items-center border border-[#e4dfd6] rounded-xl p-3 bg-white">
       <div class="w-12 h-12 rounded-lg bg-[#1A1A1A] flex items-center justify-center shrink-0 text-white font-head font-bold">${esc(g.name.slice(0,1))}</div>
-      <div class="flex-1 min-w-0"><p class="font-semibold text-sm leading-tight truncate">${esc(g.name)}</p><p class="text-xs text-[#6b665c]">${inr(g.price)}/day &middot; Deposit ${inr(g.deposit)}</p></div>
-      <button data-cart-del="${esc(g.id)}" class="text-xs text-red-700 border border-red-200 rounded-full px-3 py-1.5 bg-white">Remove</button>
+      <div class="flex-1 min-w-0"><p class="font-semibold text-sm leading-tight truncate">${esc(g.name)}</p><p class="text-xs text-[#6b665c]">${inr(g.price)}/day &middot; Deposit ${inr(g.deposit)} &middot; Subtotal ${inr(g.price*d*(g.qty||1))}</p>
+      <div class="flex items-center gap-2 mt-2"><button data-cart-dec="${esc(g.id)}" class="w-8 h-8 rounded-full border border-[#d9d3c7] bg-white font-bold text-base leading-none">-</button><span class="text-sm font-bold w-6 text-center">${g.qty||1}</span><button data-cart-inc="${esc(g.id)}" class="w-8 h-8 rounded-full border border-[#d9d3c7] bg-white font-bold text-base leading-none">+</button><span class="text-xs text-[#6b665c]">Qty</span></div></div>
+      <button data-cart-del="${esc(g.id)}" class="text-xs text-red-700 border border-red-200 rounded-full px-3 py-1.5 bg-white shrink-0">Remove</button>
     </div>`).join('');
   }
   $('cartTotal').innerHTML=`<div class="flex justify-between"><span>${t.items.length} game(s) x ${t.days} day(s) Rent</span><b>${inr(t.rent)}</b></div><div class="flex justify-between mt-1"><span>Total Deposit (refundable)</span><b>${inr(t.dep)}</b></div><div class="flex justify-between mt-2 pt-2 border-t border-[#e4dfd6]"><span>Total to pay</span><b>${inr(t.total)}</b></div>`;
@@ -364,11 +365,17 @@ $('grid').onclick=e=>{
   const b=e.target.closest('.book');const g=b&&games.find(x=>x.id===b.dataset.id);if(g)openBook(g.id,$('selDate').value)
 };
 $('quickBook').onclick=()=>{const g=games.find(x=>x.id===$('selGame').value);g?openBook(g.id,$('selDate').value):toast('No games are available right now.')};
-// Cart listeners
 $('cartBtn').onclick=openCart; $('stickyCart').onclick=openCart; $('cartClose').onclick=closeCart;
 $('cartClear').onclick=()=>{ cart=[]; saveCart(); updateCartUI(); renderCart(); renderSite(); toast('Cart cleared'); };
 $('cartDays').oninput=()=>{ renderCart(); };
-$('cartItems').onclick=e=>{ const b=e.target.closest('[data-cart-del]'); if(b){ removeFromCart(b.dataset.cartDel); renderSite(); } };
+$('cartItems').onclick=e=>{
+  const inc=e.target.closest('[data-cart-inc]');
+  const dec=e.target.closest('[data-cart-dec]');
+  const del=e.target.closest('[data-cart-del]');
+  if(inc){ const c=cart.find(x=>x.id===inc.dataset.cartInc); if(c){ c.qty=Math.min(10,(c.qty||1)+1); saveCart(); updateCartUI(); renderCart(); renderSite(); } return; }
+  if(dec){ const c=cart.find(x=>x.id===dec.dataset.cartDec); if(c){ c.qty=(c.qty||1)-1; if(c.qty<=0){ cart=cart.filter(x=>x.id!==c.id); } saveCart(); updateCartUI(); renderCart(); renderSite(); } return; }
+  if(del){ removeFromCart(del.dataset.cartDel); renderSite(); }
+};
 $('cartCheckout').onclick=()=>{
   if(!cart.length){ toast('Pehle koi game Add to Cart karo'); return; }
   const d=+($('cartDays').value||1)||1;
@@ -383,11 +390,10 @@ function openBook(id,date,days,fromCart){
   $('b_game').innerHTML=av.map(g=>`<option value="${esc(g.id)}">${esc(g.name)} - ${inr(g.price)}/day</option>`).join('');
   if(id&&av.some(g=>g.id===id))$('b_game').value=id;
   $('b_date').min=iso;$('b_date').value=date&&date>=iso?date:iso;$('b_days').value=days||1;
-  // Cart summary show
   if(cartMode && cart.length){
     const t=cartTotals(days||1);
     $('cartSummaryTop').hidden=false;
-    $('cartSummaryTop').innerHTML=`<b>🛒 Cart Booking (${t.items.length} games):</b><br>`+t.items.map(g=>`• ${esc(g.name)} - ${inr(g.price)}/day`).join('<br>')+`<br><b>Total: ${inr(t.total)} (Rent ${inr(t.rent)} + Deposit ${inr(t.dep)})</b>`;
+    $('cartSummaryTop').innerHTML=`<b>🛒 Cart Booking (${t.items.length} games):</b><br>`+t.items.map(g=>`• ${esc(g.name)} x ${g.qty||1} - ${inr(g.price)}/day`).join('<br>')+`<br><b>Total: ${inr(t.total)} (Rent ${inr(t.rent)} + Deposit ${inr(t.dep)})</b>`;
     $('b_game').parentElement.style.display='none';
   } else {
     $('cartSummaryTop').hidden=true; $('cartSummaryTop').innerHTML='';
@@ -401,7 +407,7 @@ function calc(){
   if(cartMode && cart.length){
     const d=Math.max(1,Math.min(30,Math.round(+$('b_days').value)||1));
     const t=cartTotals(d);
-    const names=t.items.map(g=>g.name).join(' + ');
+    const names=t.items.map(g=>g.qty>1?g.name+' x '+g.qty:g.name).join(' + ');
     return {g:{id:'cart', name:names, price:0}, d, rent:t.rent, dep:t.dep, isCart:true, items:t.items};
   }
   const g=games.find(x=>x.id===$('b_game').value);const d=Math.max(1,Math.min(30,Math.round(+$('b_days').value)||1));return g?{g,d,rent:g.price*d,dep:+g.deposit||0}:null
@@ -412,7 +418,7 @@ function sendEndpoint(b){const u=settings.endpoint||'';if(!u.startsWith('https:/
 $('bClose').onclick=closeBook;$('stickyBook').onclick=()=>openBook(null,$('selDate').value);
 $('bForm').onsubmit=async e=>{e.preventDefault();const c=calc();if(!c)return;
   if(!emailVerified){ toast('Pehle Email OTP Verify karo'); $('otpBox').hidden=false; return; }
-  const b={id:'TG'+Date.now().toString().slice(-6),gameId:c.isCart?'cart':c.g.id,gameName:c.isCart?c.g.name:c.g.name,date:$('b_date').value,days:c.d,rent:c.rent,deposit:c.dep,name:$('b_name').value.trim(),phone:$('b_phone').value.trim(),email:$('b_email').value.trim(),emailVerified:true,address:$('b_addr').value.trim(),status:'Pending',created:new Date().toISOString(),cartItems:c.isCart?c.items.map(g=>g.name):undefined};
+  const b={id:'TG'+Date.now().toString().slice(-6),gameId:c.isCart?'cart':c.g.id,gameName:c.isCart?c.g.name:c.g.name,date:$('b_date').value,days:c.d,rent:c.rent,deposit:c.dep,name:$('b_name').value.trim(),phone:$('b_phone').value.trim(),email:$('b_email').value.trim(),emailVerified:true,address:$('b_addr').value.trim(),status:'Pending',created:new Date().toISOString(),cartItems:c.isCart?c.items.map(g=>g.name+' x '+(g.qty||1)):undefined};
   bookings.unshift(b);saveLocal();renderAll();sendEndpoint(b);
   try{ await fetch(API+'/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cleanBooking(b))}); }catch(err){}
   $('bForm').hidden=true;$('bDone').hidden=false;
