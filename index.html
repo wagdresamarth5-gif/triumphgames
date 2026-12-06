@@ -212,6 +212,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const inr=n=>'\u20B9'+Number(n||0).toLocaleString('en-IN');
 const cleanGame=g=>{const o={...g};delete o._id;delete o.__v;delete o.id;return o};
 const cleanBooking=b=>{const o={...b};delete o._id;delete o.__v;return o};
+const sortedGames=()=>[...games].sort((a,b)=>(a.order??0)-(b.order??0));
 // ===== OTP LOGIC =====
 async function sendOTP(){
   const email=$('b_email').value.trim();
@@ -244,14 +245,15 @@ async function load(){
       fetch(API+'/api/settings').then(r=>r.json()),
       fetch(API+'/api/bookings').then(r=>r.json())
     ]);
-    games=(g||[]).map(x=>({...x,id:x._id||x.id}));
-    if(games.length===0){ games=DEF(); for(const gg of games){ try{ const r=await fetch(API+'/api/games',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cleanGame(gg))}); const saved=await r.json(); gg.id=saved._id||gg.id; }catch(e){} } }
+    games=(g||[]).map((x,i)=>({...x,id:x._id||x.id,order:x.order??i}));
+    games.sort((a,b)=>a.order-b.order);
+    if(games.length===0){ games=DEF(); games.forEach((gg,i)=>gg.order=i); for(const gg of games){ try{ const r=await fetch(API+'/api/games',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cleanGame(gg))}); const saved=await r.json(); gg.id=saved._id||gg.id; }catch(e){} } }
     settings={...DEF_S,...s}; delete settings._id; delete settings.__v;
     bookings=b||[];
     chats=[]; try{const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.chats) chats=d.chats;}catch(e){}
   }catch(e){
-    try{const d=JSON.parse(localStorage.getItem(KEY)); if(d&&Array.isArray(d.games)){games=d.games;bookings=d.bookings||[];settings={...DEF_S,...d.settings};chats=d.chats||[];return}}catch(err){}
-    games=DEF(); settings={...DEF_S}; chats=[];
+    try{const d=JSON.parse(localStorage.getItem(KEY)); if(d&&Array.isArray(d.games)){games=d.games.map((x,i)=>({...x,order:x.order??i}));bookings=d.bookings||[];settings={...DEF_S,...d.settings};chats=d.chats||[];return}}catch(err){}
+    games=DEF(); games.forEach((gg,i)=>gg.order=i); settings={...DEF_S}; chats=[];
   }
 }
 function saveLocal(){ try{localStorage.setItem(KEY,JSON.stringify({games,bookings,chats,settings}));}catch(e){} }
@@ -274,9 +276,10 @@ function renderSite(){
   document.querySelectorAll('.upi').forEach(e=>e.textContent=settings.upi);
   $('footWa').textContent=settings.email;$('footWa').href='mailto:'+settings.email;
   const pk=games.find(g=>/poker/i.test(g.name+g.category));$('heroPrice').textContent=inr(pk?pk.price:400);
-  const cats=['All',...new Set(games.map(g=>g.category).filter(Boolean))];if(!cats.includes(cat))cat='All';
+  const ordered=sortedGames();
+  const cats=['All',...new Set(ordered.map(g=>g.category).filter(Boolean))];if(!cats.includes(cat))cat='All';
   $('filters').innerHTML=cats.map(c=>`<button data-c="${esc(c)}" class="shrink-0 px-4 py-2 rounded-full text-sm border ${c===cat?'bg-ink text-white border-ink':'border-[#d9d3c7] bg-white'}">${esc(c)}</button>`).join('');
-  const list=games.filter(g=>cat==='All'||g.category===cat);
+  const list=ordered.filter(g=>cat==='All'||g.category===cat);
   $('grid').innerHTML=list.length?list.map(g=>`
   <article class="card overflow-hidden flex flex-col">
     <div class="relative h-52 bg-[#1A1A1A] flex flex-col items-center justify-center text-center px-4">
@@ -292,7 +295,7 @@ function renderSite(){
       <button data-id="${esc(g.id)}" ${g.available?'':'disabled'} class="book mt-4 rounded-full py-3 text-sm ${g.available?'btn-ink':'bg-[#d9d3c7] text-[#6b665c] cursor-not-allowed'}">${g.available?'Book Now':'Currently unavailable'}</button>
     </div></article>`).join(''):'<p class="text-[#6b665c]">No games listed yet. Please check back soon.</p>';
   const cur=$('selGame').value;
-  $('selGame').innerHTML=games.filter(g=>g.available).map(g=>`<option value="${esc(g.id)}" ${g.id===cur?'selected':''}>${esc(g.name)} - ${inr(g.price)}/day</option>`).join('');
+  $('selGame').innerHTML=ordered.filter(g=>g.available).map(g=>`<option value="${esc(g.id)}" ${g.id===cur?'selected':''}>${esc(g.name)} - ${inr(g.price)}/day</option>`).join('');
 }
 $('selDate').min=iso;$('selDate').value=iso;
 $('filters').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;renderSite()}};
@@ -300,7 +303,7 @@ $('grid').onclick=e=>{const b=e.target.closest('.book');const g=b&&games.find(x=
 $('quickBook').onclick=()=>{const g=games.find(x=>x.id===$('selGame').value);g?openBook(g.id,$('selDate').value):toast('No games are available right now.')};
 const R=[['Rohan Deshmukh','Student, Loni Kalbhor','Booked the poker set for a hostel night. Chips felt heavy and proper, nothing like the cheap ones. Delivered in 2 hours.'],['Sneha Patil','Student, Hadapsar','Carrom board was in perfect condition. Deposit came back on UPI within an hour of pickup.'],['Aditya Kulkarni','Engineering student, Fatima Nagar','Took the party combo for my roommate’s birthday. Everything was counted and clean. Will book again.'],['Mayur Jadhav','Loni Kalbhor','Same day booking worked. I messaged at 3 PM and the set was at my door by 6.'],['Pooja Shinde','Hadapsar','Chess set is solid wood, not plastic. Good for our college club meeting.'],['Karan Bhosale','Student, Loni Kalbhor','Clear rules, fair deposit and no hidden charges. Support replied quickly.']];
 $('reviewGrid').innerHTML=R.map(r=>`<figure class="card p-6"><p class="text-gold text-sm tracking-widest">&#9733;&#9733;&#9733;&#9733;&#9733;</p><blockquote class="mt-3 text-sm leading-relaxed">${esc(r[2])}</blockquote><figcaption class="mt-4 text-sm"><b>${esc(r[0])}</b><br><span class="text-[#6b665c] text-xs">${esc(r[1])}</span></figcaption></figure>`).join('');
-function openBook(id,date){const av=games.filter(g=>g.available);if(!av.length){toast('No games are available right now.');return}
+function openBook(id,date){const av=sortedGames().filter(g=>g.available);if(!av.length){toast('No games are available right now.');return}
   $('b_game').innerHTML=av.map(g=>`<option value="${esc(g.id)}">${esc(g.name)} - ${inr(g.price)}/day</option>`).join('');
   if(id&&av.some(g=>g.id===id))$('b_game').value=id;
   $('b_date').min=iso;$('b_date').value=date&&date>=iso?date:iso;$('b_days').value=1;
@@ -329,11 +332,13 @@ function renderAdmin(){
   const av=games.filter(g=>g.available);
   $('stats').innerHTML=[['Total games',games.length,av.length+' available'],['Total bookings',bookings.length,bookings.filter(b=>b.status==='Pending').length+' pending'],['Revenue this month',inr(bookings.filter(b=>b.status!=='Cancelled'&&String(b.created).slice(0,7)===new Date().toISOString().slice(0,7)).reduce((s,b)=>s+(+b.rent||0),0)),'Rent from active bookings, deposit excluded']]
    .map(i=>`<div class="card p-5"><p class="text-xs font-semibold text-[#6b665c]">${i[0]}</p><p class="font-head font-bold text-3xl mt-2">${i[1]}</p><p class="text-xs text-[#6b665c] mt-1">${i[2]}</p></div>`).join('');
-  $('list').innerHTML=games.length?games.map(g=>`
+  const ordered=sortedGames();
+  $('list').innerHTML=ordered.length?ordered.map((g,idx)=>`
    <div class="p-4 flex gap-4 items-center flex-wrap md:flex-nowrap">
     <div class="w-14 h-14 rounded-lg bg-[#1A1A1A] flex items-center justify-center shrink-0">${icon(g,'w-8 h-8')}</div>
     <div class="flex-1 min-w-[150px]"><p class="font-semibold leading-tight">${esc(g.name)}</p><p class="text-xs text-[#6b665c] mt-1">${esc(g.category)} &middot; ${inr(g.price)}/day &middot; Deposit ${inr(g.deposit)}</p></div>
     <button data-a="tog" data-id="${esc(g.id)}" class="text-xs font-semibold px-3 py-1.5 rounded-full ${g.available?'bg-[#e6efe0] text-[#2d5a1b]':'bg-[#f3dede] text-[#8a2b2b]'}">${g.available?'Available':'Out of Stock'}</button>
+    <div class="flex gap-1 text-xs"><button data-a="up" data-id="${esc(g.id)}" ${idx===0?'disabled':''} class="btn-line rounded-full px-3 py-2 ${idx===0?'opacity-40':''}">↑</button><button data-a="down" data-id="${esc(g.id)}" ${idx===ordered.length-1?'disabled':''} class="btn-line rounded-full px-3 py-2 ${idx===ordered.length-1?'opacity-40':''}">↓</button></div>
     <div class="flex gap-2 text-xs w-full md:w-auto"><button data-a="edit" data-id="${esc(g.id)}" class="btn-line rounded-full px-4 py-2">Edit</button><button data-a="dup" data-id="${esc(g.id)}" class="btn-line rounded-full px-4 py-2">Duplicate</button><button data-a="del" data-id="${esc(g.id)}" class="rounded-full px-4 py-2 border border-red-200 text-red-700 bg-white">Delete</button></div>
    </div>`).join(''):'<p class="p-8 text-center text-sm text-[#6b665c]">No games yet. Add your first game to show it on the website.</p>';
 }
@@ -356,12 +361,27 @@ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v
 $('list').onclick=e=>{const b=e.target.closest('button');const g=b&&games.find(x=>x.id===b.dataset.id);if(!g)return;const a=b.dataset.a;
   if(a==='edit')openForm(g);
   if(a==='tog')toggleGame(g.id);
+  if(a==='up')moveGame(g.id,-1);
+  if(a==='down')moveGame(g.id,1);
   if(a==='dup')duplicateGame(g.id);
   if(a==='del')ask(`Delete "${g.name}" from the website? This cannot be undone.`,()=>deleteGame(g.id))};
+async function moveGame(id,dir){
+  const ordered=sortedGames();
+  const i=ordered.findIndex(x=>x.id===id);
+  const j=i+dir;
+  if(i<0||j<0||j>=ordered.length) return;
+  const a=ordered[i], b=ordered[j];
+  const tmp=a.order; a.order=b.order; b.order=tmp;
+  games.sort((x,y)=>(x.order??0)-(y.order??0));
+  saveLocal(); renderAll(); toast('Order changed');
+  try{
+    await Promise.all([a,b].map(g=>fetch(API+'/api/games/'+g.id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({order:g.order})})));
+  }catch(e){}
+}
 async function toggleGame(id){const g=games.find(x=>x.id===id);if(g){g.available=!g.available;saveLocal();renderAll();toast('Availability updated'); try{await fetch(API+'/api/games/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({available:g.available})});}catch(e){}}}
-async function duplicateGame(id){const i=games.findIndex(x=>x.id===id);if(i<0)return;const copy={...games[i],name:games[i].name+' (Copy)'}; try{const r=await fetch(API+'/api/games',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cleanGame(copy))}); const saved=await r.json(); copy.id=saved._id||('g'+Date.now()); }catch(e){ copy.id='g'+Date.now(); } games.splice(i+1,0,copy); saveLocal();renderAll();toast('Game duplicated')}
+async function duplicateGame(id){const i=games.findIndex(x=>x.id===id);if(i<0)return;const copy={...games[i],name:games[i].name+' (Copy)',order:(Math.max(...games.map(x=>x.order??0))+1)}; try{const r=await fetch(API+'/api/games',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cleanGame(copy))}); const saved=await r.json(); copy.id=saved._id||('g'+Date.now()); }catch(e){ copy.id='g'+Date.now(); } games.splice(i+1,0,copy); games.forEach((g,idx)=>{ if(g.id!==copy.id && g.order>=copy.order && g!==copy) {} }); saveLocal();renderAll();toast('Game duplicated')}
 async function deleteGame(id){games=games.filter(x=>x.id!==id);saveLocal();renderAll();toast('Game deleted'); try{await fetch(API+'/api/games/'+id,{method:'DELETE'});}catch(e){}}
-async function resetGames(){games=DEF();saveLocal();renderAll();toast('Default games loaded'); try{ for(const gg of games){ const r=await fetch(API+'/api/games',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cleanGame(gg))}); const s=await r.json(); gg.id=s._id||gg.id; } saveLocal(); renderAll(); }catch(e){} }
+async function resetGames(){games=DEF();games.forEach((gg,i)=>gg.order=i);saveLocal();renderAll();toast('Default games loaded'); try{ for(const gg of games){ const r=await fetch(API+'/api/games',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cleanGame(gg))}); const s=await r.json(); gg.id=s._id||gg.id; } saveLocal(); renderAll(); }catch(e){} }
 $('reset').onclick=()=>ask('This replaces all games with the 6 default games.',resetGames);
 function prev(s){const p=$('f_prev');if(s){p.src=s;p.classList.remove('hidden')}else p.classList.add('hidden')}
 function openForm(g){editId=g?g.id:null;$('mTitle').textContent=g?'Edit Game':'Add Game';
@@ -375,6 +395,8 @@ $('f_file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new File
 $('gForm').onsubmit=async e=>{e.preventDefault();
   const g={id:editId||'g'+Date.now(),name:$('f_name').value.trim(),image:imgData||$('f_image').value.trim(),description:$('f_desc').value.trim(),
     items:$('f_items').value.split(',').map(s=>s.trim()).filter(Boolean),price:+$('f_price').value,deposit:+$('f_dep').value,category:$('f_cat').value,available:$('f_av').value==='1'};
+  if(!editId) g.order=games.length?Math.max(...games.map(x=>x.order??0))+1:0;
+  else { const old=games.find(x=>x.id===editId); g.order=old?old.order:0; }
   try{
     if(editId){ const r=await fetch(API+'/api/games/'+editId,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(cleanGame(g))}); const saved=await r.json(); g.id=saved._id||editId; games=games.map(x=>x.id===editId?g:x); }
     else{ const r=await fetch(API+'/api/games',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cleanGame(g))}); const saved=await r.json(); g.id=saved._id||g.id; games.push(g); }
