@@ -100,7 +100,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
   <button id="stickyBook" class="btn-gold block w-full text-center rounded-full py-3.5">Book Now</button></div>
 <button id="cbBtn" class="fixed z-50 right-4 bottom-20 md:bottom-6 bg-ink text-white rounded-full px-5 py-3 text-sm font-semibold shadow-lg">Chat with us</button>
 <div id="cbPanel" hidden class="fixed z-50 right-3 bottom-20 md:bottom-6 w-[calc(100vw-1.5rem)] max-w-sm h-[70vh] max-h-[520px] card flex flex-col overflow-hidden">
-<div class="bg-ink text-white px-4 py-3 flex justify-between items-center"><div><p class="font-head font-bold">Triumph Support</p><p id="cbStatus" class="text-xs text-white/70"></p></div><button id="cbX" class="text-2xl leading-none" aria-label="Close chat">&times;</button></div>
+<div class="bg-ink text-white px-4 py-3 flex justify-between items-center"><div><p class="font-head font-bold">Triumph Support</p><p id="cbStatus" class="text-xs text-white/70"></p></div><div class="flex gap-2 items-center"><button id="cbBack" hidden class="text-xs bg-gold text-black font-semibold px-3 py-1.5 rounded-full">⬅️ Back to Chatbot</button><button id="cbX" class="text-2xl leading-none" aria-label="Close chat">&times;</button></div></div>
 <div id="cbMsgs" class="flex-1 overflow-y-auto p-3 grid gap-2 content-start bg-paper"></div>
 <div id="cbChips" class="flex gap-2 overflow-x-auto px-3 py-2 border-t border-[#e4dfd6]"></div>
 <form id="cbForm" class="flex gap-2 p-3 border-t border-[#e4dfd6]"><input id="cbIn" class="inp" placeholder="Type your question" autocomplete="off"><button class="btn-gold rounded-lg px-4 text-sm">Send</button></form></div>
@@ -409,12 +409,18 @@ const th=()=>chats.find(c=>c.id===chatId);
 const URG=/emergenc|urgent|accident|stolen|police|fraud|cheat|injur|fire|not delivered|didn.t arrive|complain|refund/i,HUM=/human|agent|person|owner|support|call me|talk to/i;
 function addMsg(from,text){let t=th();if(!t){chatId='c'+Date.now();try{localStorage.setItem('tg_chat',chatId)}catch(e){}t={id:chatId,status:'bot',urgent:false,contact:'',await:false,messages:[],updated:0};chats.unshift(t)}
  t.messages.push({from,text,t:Date.now()});t.updated=Date.now();saveLocal();renderAll()}
-function handoff(urgent){const t=th();t.status='human';t.urgent=t.urgent||urgent;t.await=true;saveLocal();addMsg('bot',(urgent?'This sounds urgent, so I have alerted our support team right away. ':'I have passed this to our support team. ')+'Please type your name and phone number so we can reach you. Replies from support appear in this chat.')}
+function handoff(urgent){const t=th();t.status='human';t.urgent=t.urgent||urgent;t.await=true;saveLocal();addMsg('bot',(urgent?'This sounds urgent, so I have alerted our support team right away. ':'I have passed this to our support team. ')+'Please type your name and phone number so we can reach you. Wapas chatbot se baat karni ho to upar Back to Chatbot dabao ya "chatbot" likh do.')}
 async function userSay(text){
   text=text.trim(); if(!text) return;
   addMsg('customer', text);
   const t=th();
-  if(t.status==='human'){ if(t.await){ t.contact=text; t.await=false; saveLocal(); addMsg('bot','Thanks, we have your details. Support will reply here shortly.')} return; }
+  const backWords=['chatbot','bot se','bot pe','wapas','back to bot','back to chatbot','ai se','assistant','bot'];
+  if(t.status==='human' && backWords.some(w=>text.toLowerCase().includes(w))){
+    t.status='bot'; t.await=false; saveLocal();
+    addMsg('bot','Ok! Wapas chatbot pe aa gaye. Batao kaunsa game chahiye? Price, deposit ya booking ke baare me pucho.');
+    return;
+  }
+  if(t.status==='human'){ if(t.await){ t.contact=text; t.await=false; saveLocal(); addMsg('bot','Thanks, we have your details. Support will reply here shortly. Neeche Back to Chatbot dabake wapas chatbot se baat kar sakte ho.')} return; }
   t.status='bot';
   if(URG.test(text)) return handoff(true);
   if(HUM.test(text)) return handoff(false);
@@ -435,11 +441,13 @@ async function userSay(text){
 }
 ['Delivery areas','Prices and deposit','How to book','Rental rules','Opening hours','Talk to support'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.className='shrink-0 text-xs px-3 py-1.5 rounded-full border border-[#d9d3c7] bg-white';b.onclick=()=>userSay(q);$('cbChips').appendChild(b)});
 $('cbBtn').onclick=()=>{$('cbPanel').hidden=false;$('cbBtn').hidden=true;renderChat()};$('cbX').onclick=()=>{$('cbPanel').hidden=true;$('cbBtn').hidden=false};
+$('cbBack').onclick=()=>{ const t=th(); if(!t) return; t.status='bot'; t.await=false; saveLocal(); addMsg('bot','Ok! Wapas chatbot pe aa gaye. Batao kaunsa game chahiye?'); renderChat(); };
 $('cbForm').onsubmit=e=>{e.preventDefault();const v=$('cbIn').value;$('cbIn').value='';userSay(v)};
 const bub=m=>`<div class="flex ${m.from==='customer'?'justify-end':''}"><p class="max-w-[85%] text-sm px-3 py-2 rounded-2xl ${m.from==='customer'?'bg-ink text-white':m.from==='agent'?'bg-[#f3ead0] border border-gold':'bg-white border border-[#e4dfd6]'}">${m.from==='agent'?'<b class="block text-xs">Support</b>':''}${esc(m.text)}</p></div>`;
 function renderChat(){const t=th(),box=$('cbMsgs');
  box.innerHTML=(t&&t.messages.length?t.messages:[{from:'bot',text:'Hi, I am the Triumph Games assistant. Ask me anything or pick a quick question below.'}]).map(bub).join('');box.scrollTop=box.scrollHeight;
  $('cbStatus').textContent=t&&t.status==='human'?'Support team connected':'Assistant';
+ $('cbBack').hidden = !(t && t.status==='human');
  const n=chats.filter(c=>c.status==='human').length;document.querySelectorAll('[data-v=chat]').forEach(b=>b.textContent='Chats'+(n?' ('+n+')':''));
  $('chList').innerHTML=chats.length?chats.slice().sort((a,b)=>b.updated-a.updated).map(c=>`<button data-c="${esc(c.id)}" class="w-full text-left p-3 border-b border-[#eee9df] ${c.id===openC?'bg-paper':''}"><span class="flex justify-between gap-2 text-sm font-semibold"><span>${esc(c.contact||'Visitor '+c.id.slice(-4))}</span><span class="text-xs ${c.status==='human'?'text-red-700':'text-[#6b665c]'}">${c.urgent?'URGENT - ':''}${c.status==='human'?'Needs reply':c.status==='closed'?'Closed':'Bot'}</span></span><span class="block text-xs text-[#6b665c] truncate">${esc((c.messages[c.messages.length-1]||{}).text||'')}</span></button>`).join(''):'<p class="p-6 text-sm text-[#6b665c]">No chats yet. Customer chats appear here.</p>';
  const c=chats.find(x=>x.id===openC);
