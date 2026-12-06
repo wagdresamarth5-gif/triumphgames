@@ -168,7 +168,6 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     <div><label class="l">Your name</label><input id="b_name" class="inp" required autocomplete="name"></div>
     <div><label class="l">Phone number</label><input id="b_phone" type="tel" inputmode="tel" class="inp" required autocomplete="tel" pattern="[0-9+ ]{10,14}" title="Enter a 10 digit phone number"></div>
     <div><label class="l">Email ID</label><input id="b_email" type="email" class="inp" required autocomplete="email" placeholder="you@example.com"></div>
-    <!-- EMAIL OTP START -->
     <div>
       <div class="flex gap-2">
         <button type="button" id="sendOtpBtn" onclick="sendOTP()" class="btn-gold rounded-lg px-4 py-2.5 text-sm shrink-0">Send OTP</button>
@@ -183,7 +182,6 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
       </div>
       <p id="emailVerifiedMsg" hidden class="text-sm font-semibold mt-2" style="color:#2d5a1b">✅ Email Verified</p>
     </div>
-    <!-- EMAIL OTP END -->
     <div><label class="l">Delivery address</label><textarea id="b_addr" rows="2" class="inp" required placeholder="Flat, building, area, landmark"></textarea></div>
     <div id="b_sum" class="rounded-xl bg-paper border border-[#e4dfd6] p-4 text-sm"></div>
     <button class="btn-gold rounded-full py-3.5 text-sm">Confirm booking</button>
@@ -213,7 +211,6 @@ const inr=n=>'\u20B9'+Number(n||0).toLocaleString('en-IN');
 const cleanGame=g=>{const o={...g};delete o._id;delete o.__v;delete o.id;return o};
 const cleanBooking=b=>{const o={...b};delete o._id;delete o.__v;return o};
 const sortedGames=()=>[...games].sort((a,b)=>(a.order??0)-(b.order??0));
-// ===== OTP LOGIC =====
 async function sendOTP(){
   const email=$('b_email').value.trim();
   if(!email||!email.includes('@')){toast('Pehle sahi email daalo');return;}
@@ -412,20 +409,30 @@ const th=()=>chats.find(c=>c.id===chatId);
 const URG=/emergenc|urgent|accident|stolen|police|fraud|cheat|injur|fire|not delivered|didn.t arrive|complain|refund/i,HUM=/human|agent|person|owner|support|call me|talk to/i;
 function addMsg(from,text){let t=th();if(!t){chatId='c'+Date.now();try{localStorage.setItem('tg_chat',chatId)}catch(e){}t={id:chatId,status:'bot',urgent:false,contact:'',await:false,messages:[],updated:0};chats.unshift(t)}
  t.messages.push({from,text,t:Date.now()});t.updated=Date.now();saveLocal();renderAll()}
-function faq(q){q=q.toLowerCase();const ok=games.filter(g=>g.available);
- if(/deliver|area|where|location|hadapsar|kalbhor|fatima/.test(q))return`We deliver in ${settings.areas}. Same day delivery is available if you book before 6 PM.`;
- if(/rule|late|id proof|policy|damage/.test(q))return'Deposit is refundable, ID proof is required, the late fee is \u20b9100 per extra day, and damage or missing items are deducted from the deposit.';
- if(/time|open|hour/.test(q))return'We are open 10 AM to 10 PM every day.';
- if(/price|cost|rate|rent|charge|how much|deposit/.test(q))return'Prices per day: '+ok.map(g=>`${g.name} ${inr(g.price)} (deposit ${inr(g.deposit)})`).join('; ')+'.';
- if(/book|reserve|order/.test(q))return`Tap Book Now on any game, enter your date and delivery details, and we confirm your slot shortly. Deposit is paid on UPI: ${settings.upi}.`;
- if(/upi|pay/.test(q))return`Pay the refundable deposit on UPI to ${settings.upi}. Your slot is locked once we see it.`;
- if(/game|available|stock/.test(q))return'Available now: '+ok.map(g=>g.name).join(', ')+'.';return null}
 function handoff(urgent){const t=th();t.status='human';t.urgent=t.urgent||urgent;t.await=true;saveLocal();addMsg('bot',(urgent?'This sounds urgent, so I have alerted our support team right away. ':'I have passed this to our support team. ')+'Please type your name and phone number so we can reach you. Replies from support appear in this chat.')}
-async function userSay(text){text=text.trim();if(!text)return;addMsg('customer',text);const t=th();
- if(t.status==='human'){if(t.await){t.contact=text;t.await=false;saveLocal();addMsg('bot','Thanks, we have your details. Support will reply here shortly.')}return}
- t.status='bot';if(URG.test(text))return handoff(true);if(HUM.test(text))return handoff(false);
- const r=faq(text);
- addMsg('bot',r||'I am not sure about that one. Pick a quick question below, or tap Talk to support and the owner will reply here.')}
+async function userSay(text){
+  text=text.trim(); if(!text) return;
+  addMsg('customer', text);
+  const t=th();
+  if(t.status==='human'){ if(t.await){ t.contact=text; t.await=false; saveLocal(); addMsg('bot','Thanks, we have your details. Support will reply here shortly.')} return; }
+  t.status='bot';
+  if(URG.test(text)) return handoff(true);
+  if(HUM.test(text)) return handoff(false);
+  addMsg('bot','Typing...');
+  try{
+    const res = await fetch(API+'/api/chat', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ message:text, games, settings })
+    });
+    const data = await res.json();
+    t.messages.pop();
+    addMsg('bot', data.reply || "Sorry, samajh nahi aaya, dobara bolo?");
+  }catch(e){
+    t.messages.pop();
+    addMsg('bot','Server busy hai, thodi der me try karo ya Talk to support dabao.');
+  }
+}
 ['Delivery areas','Prices and deposit','How to book','Rental rules','Opening hours','Talk to support'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.className='shrink-0 text-xs px-3 py-1.5 rounded-full border border-[#d9d3c7] bg-white';b.onclick=()=>userSay(q);$('cbChips').appendChild(b)});
 $('cbBtn').onclick=()=>{$('cbPanel').hidden=false;$('cbBtn').hidden=true;renderChat()};$('cbX').onclick=()=>{$('cbPanel').hidden=true;$('cbBtn').hidden=false};
 $('cbForm').onsubmit=e=>{e.preventDefault();const v=$('cbIn').value;$('cbIn').value='';userSay(v)};
