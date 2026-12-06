@@ -230,7 +230,7 @@ async function verifyOTP(){
   try{
     const res=await fetch(API+'/api/verify-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,otp})});
     const data=await res.json();
-    if(data.ok){ emailVerified=true; $('otpBox').hidden=true; $('emailVerifiedMsg').hidden=false; $('b_email').readOnly=true; $('sendOtpBtn').disabled=true; $('sendOtpBtn').textContent='Verified ✅'; toast('Email Verified ✅'); }
+    if(data.ok){ emailVerified=true; $('otpBox').hidden=true; $('emailVerifiedMsg').hidden=false; $('b_email').readOnly=true; $('sendOtpBtn').disabled=true; $('sendOtpBtn').textContent='Verified '; toast('Email Verified ✅'); }
     else { $('otpMsg').textContent='Galat OTP hai. Dobara try karo.'; $('otpMsg').style.color='red'; }
   }catch(e){ toast('Server error, dobara try karo'); }
 }
