@@ -85,14 +85,10 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
       <li class="border-l-2 border-gold pl-3">Late fee of &#8377;100 per extra day</li><li class="border-l-2 border-gold pl-3">Damage or missing items are deducted from the deposit</li>
       <li class="border-l-2 border-gold pl-3">Combo: 2+ games = 10% OFF on rent</li><li class="border-l-2 border-gold pl-3">Referral TRIUMPH50 = ₹50 OFF | 3rd booking = Loyalty OFF</li></ul></div>
 </div></section>
-
-<!-- REVIEWS - CUSTOMER KHUD DALEGA + PHOTO UPLOAD -->
 <section id="reviews" class="max-w-6xl mx-auto px-4 py-14">
   <h2 class="font-head font-bold text-3xl md:text-4xl tracking-tight">What our customers say</h2>
   <p class="mt-2 text-[#4a463f] text-sm">Real reviews from Loni Kalbhor, Hadapsar & Fatima Nagar.</p>
   <div id="reviewGrid" class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-  <!-- Customer Review Form -->
   <div class="card mt-10 p-5 md:p-6">
     <h3 class="font-head font-bold text-xl">Share your experience</h3>
     <p class="text-sm text-[#6b665c] mt-1">Game liya tha? Apna review likho. Photo ho to upload karo, nahi ho to bina photo ke bhi chalega.</p>
@@ -107,7 +103,6 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     </form>
   </div>
 </section>
-
 <section id="faq" class="bg-white border-y border-[#e4dfd6]"><div class="max-w-3xl mx-auto px-4 py-14">
   <h2 class="font-head font-bold text-3xl md:text-4xl tracking-tight">Questions, answered</h2>
   <div class="mt-8 divide-y divide-[#e4dfd6] border-y border-[#e4dfd6]">
@@ -186,7 +181,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
           <div class="flex gap-2 text-sm"><button id="reset" class="btn-line rounded-full px-4 py-2.5">Reset to Default</button><button id="addBtn" class="btn-gold rounded-full px-5 py-2.5">Add Game</button></div></div>
         <div id="list" class="mt-6 card divide-y divide-[#eee9df]"></div></section>
       <section id="v-book" class="view" hidden><h1 class="font-head font-bold text-3xl">Bookings</h1><div id="bList" class="mt-6 card divide-y divide-[#eee9df]"></div></section>
-      <section id="v-reviews" class="view" hidden><h1 class="font-head font-bold text-3xl">Reviews</h1><p class="text-sm text-[#6b665c] mt-1">Customer ne jo review dala hai, yaha se Delete ya Hide kar sakte ho. Naya review bhi yaha se add kar sakte ho.</p><div id="rvAdminList" class="mt-6 grid gap-4"></div></section>
+      <section id="v-reviews" class="view" hidden><h1 class="font-head font-bold text-3xl">Reviews</h1><p class="text-sm text-[#6b665c] mt-1">Customer ne jo review dala hai, yaha se Edit / Hide / Delete kar sakte ho.</p><div id="rvAdminList" class="mt-6 grid gap-4"></div></section>
       <section id="v-chat" class="view" hidden><h1 class="font-head font-bold text-3xl">Support chats</h1><div class="mt-6 grid md:grid-cols-[260px_1fr] gap-4"><div id="chList" class="card max-h-[60vh] overflow-y-auto"></div><div id="chView" class="card p-4 min-h-[200px]"></div></div></section>
       <section id="v-set" class="view" hidden><h1 class="font-head font-bold text-3xl">Settings</h1>
         <form id="setForm" class="card mt-6 p-5 md:p-6 grid md:grid-cols-2 gap-4">
@@ -199,6 +194,20 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     </main>
   </div>
 </div>
+
+<!-- REVIEW EDIT POPUP -->
+<div id="rvEditModal" hidden class="fixed inset-0 z-[75] bg-black/60 overflow-y-auto"><div class="card max-w-lg mx-auto my-10 p-5 md:p-6">
+  <div class="flex justify-between items-center"><h2 class="font-head font-bold text-xl">Edit Review</h2><button onclick="closeRvEdit()" class="text-2xl">×</button></div>
+  <div class="grid gap-4 mt-4">
+    <div><label class="l">Name</label><input id="rvE_name" class="inp"></div>
+    <div><label class="l">Area</label><input id="rvE_area" class="inp"></div>
+    <div><label class="l">Game</label><input id="rvE_game" class="inp"></div>
+    <div><label class="l">Rating (1-5)</label><input id="rvE_star" type="number" min="1" max="5" class="inp"></div>
+    <div><label class="l">Review Text</label><textarea id="rvE_text" rows="4" class="inp"></textarea></div>
+    <div class="flex gap-2"><button onclick="saveRvEdit()" class="btn-ink rounded-full px-6 py-3 text-sm flex-1">Save Changes</button><button onclick="closeRvEdit()" class="btn-line rounded-full px-6 py-3 text-sm flex-1">Cancel</button></div>
+  </div>
+</div></div>
+
 <div id="modal" hidden class="fixed inset-0 z-[60] bg-black/50 overflow-y-auto">
   <form id="gForm" class="card max-w-xl mx-auto my-4 md:my-10 p-5 md:p-7 grid gap-4">
     <div class="flex justify-between items-center"><h2 id="mTitle" class="font-head font-bold text-2xl">Add Game</h2><button type="button" id="mClose" class="text-2xl leading-none px-2" aria-label="Close">&times;</button></div>
@@ -256,7 +265,6 @@ const DEF=()=>[
  mk('g4','Rummy Card Set','rummy','Plastic coated cards with score sheets for long sessions.',['Card Decks','Score Sheets'],150,500,'Party Combo'),
  mk('g5','Ludo + Board Games Combo','ludo','Classic family and hostel favourites in one bag.',['Ludo','Snakes and Ladders','Dice'],200,500,'Board Games'),
  mk('g6','Party Games Combo','party','Poker, cards and board games together for bigger gatherings.',['Poker Set','Cards','Board Games'],550,1500,'Party Combo')];
-// ===== REVIEWS SYSTEM - Customer + Admin =====
 let userReviews=[];
 try{ userReviews=JSON.parse(localStorage.getItem('tg_reviews')||'[]'); }catch(e){ userReviews=[]; }
 if(!userReviews.length){
@@ -271,6 +279,7 @@ if(!userReviews.length){
   try{ localStorage.setItem('tg_reviews',JSON.stringify(userReviews)); }catch(e){}
 }
 let rvPhotoData='';
+let editRvId=null;
 function saveReviews(){ try{ localStorage.setItem('tg_reviews',JSON.stringify(userReviews)); }catch(e){} }
 function renderReviews(){
   const grid=document.getElementById('reviewGrid'); if(!grid) return;
@@ -285,11 +294,30 @@ function renderReviews(){
 function renderReviewsAdmin(){
   const box=document.getElementById('rvAdminList'); if(!box) return;
   if(!userReviews.length){ box.innerHTML='<p class="text-sm text-[#6b665c]">No reviews yet.</p>'; return; }
-  box.innerHTML=userReviews.map(r=>`<div class="card p-4 flex gap-4 items-start"><div class="flex-1"><p class="font-semibold text-sm">${esc(r.name)} <span class="text-xs text-[#6b665c]">• ${esc(r.area)} • ${esc(r.game)} • ${'★'.repeat(r.star||5)}</span> ${r.hidden?'<span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full">HIDDEN</span>':''}</p><p class="text-sm mt-1">${esc(r.text)}</p>${r.photo?`<img src="${r.photo}" class="w-20 h-20 object-cover rounded-lg mt-2">`:''}</div><div class="flex flex-col gap-2 shrink-0"><button onclick="toggleReview('${r.id}')" class="btn-line rounded-full px-4 py-2 text-xs">${r.hidden?'Show':'Hide'}</button><button onclick="deleteReview('${r.id}')" class="rounded-full px-4 py-2 text-xs border border-red-200 text-red-700 bg-white">Delete</button></div></div>`).join('');
+  box.innerHTML=userReviews.map(r=>`<div class="card p-4 flex gap-4 items-start"><div class="flex-1"><p class="font-semibold text-sm">${esc(r.name)} <span class="text-xs text-[#6b665c]">• ${esc(r.area)} • ${esc(r.game)} • ${'★'.repeat(r.star||5)}</span> ${r.hidden?'<span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full">HIDDEN</span>':''}</p><p class="text-sm mt-1">${esc(r.text)}</p>${r.photo?`<img src="${r.photo}" class="w-20 h-20 object-cover rounded-lg mt-2">`:''}</div><div class="flex flex-col gap-2 shrink-0"><button onclick="editReview('${r.id}')" class="btn-gold rounded-full px-4 py-2 text-xs">Edit</button><button onclick="toggleReview('${r.id}')" class="btn-line rounded-full px-4 py-2 text-xs">${r.hidden?'Show':'Hide'}</button><button onclick="deleteReview('${r.id}')" class="rounded-full px-4 py-2 text-xs border border-red-200 text-red-700 bg-white">Delete</button></div></div>`).join('');
 }
 function toggleReview(id){ const r=userReviews.find(x=>x.id===id); if(r){ r.hidden=!r.hidden; saveReviews(); renderReviews(); renderReviewsAdmin(); toast(r.hidden?'Review hidden':'Review shown'); } }
 function deleteReview(id){ ask('Delete this review?',()=>{ userReviews=userReviews.filter(x=>x.id!==id); saveReviews(); renderReviews(); renderReviewsAdmin(); toast('Review deleted'); }); }
-
+function editReview(id){
+  const r=userReviews.find(x=>x.id===id); if(!r) return;
+  editRvId=id;
+  $('rvE_name').value=r.name||'';
+  $('rvE_area').value=r.area||'';
+  $('rvE_game').value=r.game||'';
+  $('rvE_star').value=r.star||5;
+  $('rvE_text').value=r.text||'';
+  $('rvEditModal').hidden=false; document.body.style.overflow='hidden';
+}
+function closeRvEdit(){ $('rvEditModal').hidden=true; document.body.style.overflow=''; editRvId=null; }
+function saveRvEdit(){
+  const r=userReviews.find(x=>x.id===editRvId); if(!r) return;
+  r.name=$('rvE_name').value.trim()||r.name;
+  r.area=$('rvE_area').value.trim();
+  r.game=$('rvE_game').value.trim();
+  r.star=Math.max(1,Math.min(5,parseInt($('rvE_star').value)||5));
+  r.text=$('rvE_text').value.trim()||r.text;
+  saveReviews(); renderReviews(); renderReviewsAdmin(); closeRvEdit(); toast('Review updated ✅');
+}
 let games=[],bookings=[],chats=[],settings={},cat='All',editId=null,imgData='';
 let emailVerified=false;
 let cart=[];
@@ -515,7 +543,6 @@ $('cartCheckout').onclick=()=>{
   if($('cartLoyalty').checked) $('b_loyalty').checked=true;
   closeCart(); openBook(null, date, d, true);
 };
-// Review Form Handlers
 if($('rv_file')) $('rv_file').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1,800/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=im.width*k; c.height=im.height*k; c.getContext('2d').drawImage(im,0,0,c.width,c.height); rvPhotoData=c.toDataURL('image/jpeg',.72); const p=$('rv_prev'); p.src=rvPhotoData; p.classList.remove('hidden'); }; im.src=r.result; }; r.readAsDataURL(f); };
 if($('reviewForm')) $('reviewForm').onsubmit=e=>{ e.preventDefault(); const name=$('rv_name').value.trim(); const text=$('rv_text').value.trim(); if(!name||!text){ toast('Naam aur Review likhna zaroori hai'); return; } userReviews.unshift({id:'r'+Date.now(), name, area:$('rv_area').value.trim(), game:$('rv_game').value, star:+$('rv_star').value, text, photo:rvPhotoData, hidden:false}); rvPhotoData=''; saveReviews(); renderReviews(); renderReviewsAdmin(); $('reviewForm').reset(); const p=$('rv_prev'); if(p) p.classList.add('hidden'); $('rvMsg').textContent='✅ Review post ho gaya! Thank you!'; toast('Review posted ✅'); };
 function openBook(id,date,days,fromCart){
