@@ -48,7 +48,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     <h1 class="font-head font-extrabold text-4xl md:text-6xl leading-[1.05] tracking-tight">The Party Scene Is Set. We Will Bring The Game.</h1>
     <p class="mt-5 text-[#4a463f] max-w-md leading-relaxed">Same day delivery and pickup in <span class="areas">Loni Kalbhor, Hadapsar and Fatima Nagar</span>. Casino-grade poker sets, carrom, chess and party combos, cleaned and counted before every delivery.</p>
     <div class="mt-7 flex flex-wrap gap-3"><a href="#games" class="btn-gold px-7 py-3.5 rounded-full">See games and prices</a><button onclick="openPricing()" class="px-6 py-3.5 rounded-full border border-ink font-semibold bg-white">💰 Full Pricing</button><button onclick="openCombo()" class="px-7 py-3.5 rounded-full bg-ink text-white font-semibold">🎲 Build Combo - 10% OFF</button></div>
-    <div class="mt-6 card p-4 flex gap-3 items-center"><div class="flex-1"><p class="font-bold text-sm">🎁 Refer & Earn</p><p class="text-xs text-[#6b665c]">Code share karo, dost book kare to tumhe ₹50 OFF</p></div><input id="myRef" class="inp !w-28 text-center font-bold" readonly value="TRIUMPH50"><button onclick="copyRef()" class="btn-gold rounded-lg px-4 py-2 text-sm shrink-0">Copy</button></div>
+    <div class="mt-6 card p-4 flex gap-3 items-center"><div class="flex-1"><p class="font-bold text-sm">🎁 Refer & Earn</p><p class="text-xs text-[#6b665c]">Share your code. When your friend books, you get ₹50 OFF</p></div><input id="myRef" class="inp !w-28 text-center font-bold" readonly value="TRIUMPH50"><button onclick="copyRef()" class="btn-gold rounded-lg px-4 py-2 text-sm shrink-0">Copy</button></div>
     <dl class="mt-6 grid grid-cols-3 gap-4 max-w-md border-t border-[#d9d3c7] pt-6">
       <div><dt class="font-head font-bold text-2xl">500+</dt><dd class="text-xs text-[#6b665c]">Rentals done</dd></div>
       <div><dt class="font-head font-bold text-2xl">4.9&#9733;</dt><dd class="text-xs text-[#6b665c]">Customer rating</dd></div>
@@ -63,10 +63,10 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     <button onclick="openPricing()" class="mt-3 block text-sm underline font-semibold">See full pricing - 2 Days / 3 Days / 1 Week →</button>
   </div>
 </section>
-<section class="max-w-6xl mx-auto px-4 py-6"><div class="card p-5"><h2 class="font-head font-bold text-2xl">Check Live Availability 📅</h2><p class="text-sm text-[#4a463f] mt-1">Date daalo, pata chal jayega kaunsa game free hai.</p><div class="grid md:grid-cols-3 gap-3 mt-4"><div><label class="l">Date</label><input id="availDate" type="date" class="inp"></div><div><label class="l">Game</label><select id="availGame" class="inp"></select></div><button onclick="checkAvail()" class="btn-gold rounded-lg px-6 py-3 text-sm self-end">Check Availability</button></div><p id="availResult" class="mt-3 font-semibold text-sm"></p></div></section>
+<section class="max-w-6xl mx-auto px-4 py-6"><div class="card p-5"><h2 class="font-head font-bold text-2xl">Check Live Availability 📅</h2><p class="text-sm text-[#4a463f] mt-1">Select a date to see which game is available.</p><div class="grid md:grid-cols-3 gap-3 mt-4"><div><label class="l">Date</label><input id="availDate" type="date" class="inp"></div><div><label class="l">Game</label><select id="availGame" class="inp"></select></div><button onclick="checkAvail()" class="btn-gold rounded-lg px-6 py-3 text-sm self-end">Check Availability</button></div><p id="availResult" class="mt-3 font-semibold text-sm"></p></div></section>
 <section id="games" class="max-w-6xl mx-auto px-4 py-14">
   <h2 class="font-head font-bold text-3xl md:text-4xl tracking-tight">Pick your game</h2>
-  <p class="mt-2 text-[#4a463f]">Choose games, add to cart, and book them all together. You can book 2-3 games at once. <button onclick="openPricing()" class="underline font-semibold text-ink">Full Pricing Dekho →</button></p>
+  <p class="mt-2 text-[#4a463f]">Choose games, add to cart, and book them all together. You can book 2-3 games at once. <button onclick="openPricing()" class="underline font-semibold text-ink">View Full Pricing →</button></p>
   <div class="card mt-6 p-4 grid md:grid-cols-[1fr_200px_auto] gap-3 items-end">
     <label class="l">Game<select id="selGame" class="inp mt-1"></select></label>
     <label class="l">Date<input id="selDate" type="date" class="inp mt-1"></label>
@@ -87,8 +87,8 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
       <li class="border-l-2 border-gold pl-3">1 Day = 24 Hours. Extra hours ₹50/hr</li><li class="border-l-2 border-gold pl-3">Valid ID proof required at delivery</li>
       <li class="border-l-2 border-gold pl-3">Late fee: 1-2 hrs ₹50, Full day = 1 Day rent</li><li class="border-l-2 border-gold pl-3">Damage or missing items are deducted from the deposit</li>
       <li class="border-l-2 border-gold pl-3">Combo: 2+ games = 10% OFF on rent</li><li class="border-l-2 border-gold pl-3">Referral TRIUMPH50 = ₹50 OFF | 3rd booking = Loyalty OFF</li>
-      <li class="border-l-2 border-gold pl-3">Delivery: Loni Kalbhor FREE, Hadapsar/Fatima Nagar ₹50, Dur ₹100</li><li class="border-l-2 border-gold pl-3">2 Days 10% OFF, 3 Days 17% OFF, 1 Week 43% OFF</li></ul>
-    <button onclick="openPricing()" class="mt-5 bg-gold text-ink font-semibold rounded-full px-6 py-3 text-sm">💰 Full Pricing Dekho →</button></div>
+      <li class="border-l-2 border-gold pl-3">Delivery: Loni Kalbhor FREE, Hadapsar/Fatima Nagar ₹50, Other areas ₹100</li><li class="border-l-2 border-gold pl-3">2 Days 10% OFF, 3 Days 17% OFF, 1 Week 43% OFF</li></ul>
+    <button onclick="openPricing()" class="mt-5 bg-gold text-ink font-semibold rounded-full px-6 py-3 text-sm">💰 View Full Pricing →</button></div>
 </div></section>
 <section id="reviews" class="max-w-6xl mx-auto px-4 py-14">
   <h2 class="font-head font-bold text-3xl md:text-4xl tracking-tight">What our customers say</h2>
@@ -96,14 +96,14 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
   <div id="reviewGrid" class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   <div class="card mt-10 p-5 md:p-6">
     <h3 class="font-head font-bold text-xl">Share your experience</h3>
-    <p class="text-sm text-[#6b665c] mt-1">Game liya tha? Apna review likho. Photo ho to upload karo, nahi ho to bina photo ke bhi chalega.</p>
+    <p class="text-sm text-[#6b665c] mt-1">Rented a game? Write your review. Upload a photo if you have one, or post text only.</p>
     <form id="reviewForm" class="grid md:grid-cols-2 gap-4 mt-4">
       <div><label class="l">Your Name *</label><input id="rv_name" class="inp" required placeholder="Ex: Rohan"></div>
       <div><label class="l">Area</label><input id="rv_area" class="inp" placeholder="Ex: Loni Kalbhor"></div>
       <div><label class="l">Which Game?</label><select id="rv_game" class="inp"></select></div>
       <div><label class="l">Rating</label><select id="rv_star" class="inp"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option></select></div>
-      <div class="md:col-span-2"><label class="l">Your Review *</label><textarea id="rv_text" rows="3" class="inp" required placeholder="Kaisa laga set? Delivery time pe aayi?"></textarea></div>
-      <div class="md:col-span-2"><label class="l">Photo (Optional)</label><input id="rv_file" type="file" accept="image/*" class="text-sm"><img id="rv_prev" class="hidden w-24 h-24 rounded-lg object-cover border mt-2"><p class="text-xs text-[#6b665c] mt-1">Photo nahi hai to khali chhod do, sirf text review bhi post ho jayega.</p></div>
+      <div class="md:col-span-2"><label class="l">Your Review *</label><textarea id="rv_text" rows="3" class="inp" required placeholder="How was the set? Did delivery arrive on time?"></textarea></div>
+      <div class="md:col-span-2"><label class="l">Photo (Optional)</label><input id="rv_file" type="file" accept="image/*" class="text-sm"><img id="rv_prev" class="hidden w-24 h-24 rounded-lg object-cover border mt-2"><p class="text-xs text-[#6b665c] mt-1">No photo? Leave it empty, text-only review will also be posted.</p></div>
       <div class="md:col-span-2"><button class="btn-ink rounded-full px-6 py-3 text-sm">Post Review →</button><span id="rvMsg" class="text-sm text-green-700 ml-3"></span></div>
     </form>
   </div>
@@ -115,9 +115,9 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     <details class="py-4"><summary class="flex justify-between font-semibold">When do I get my deposit back?<span class="plus text-xl">+</span></summary><p class="mt-2 text-sm text-[#4a463f]">As soon as we collect and check the set, usually the same day, back to your UPI.</p></details>
     <details class="py-4"><summary class="flex justify-between font-semibold">What if chips or cards go missing?<span class="plus text-xl">+</span></summary><p class="mt-2 text-sm text-[#4a463f]">Every set is counted before delivery and at pickup. Missing or damaged items are deducted from the deposit at replacement cost.</p></details>
     <details class="py-4"><summary class="flex justify-between font-semibold">Can I book for the same day?<span class="plus text-xl">+</span></summary><p class="mt-2 text-sm text-[#4a463f]">Yes, if the game is available. Book before 6 PM for same day delivery.</p></details>
-    <details class="py-4"><summary class="flex justify-between font-semibold">Can I book 2 games together?<span class="plus text-xl">+</span></summary><p class="mt-2 text-sm text-[#4a463f]">Yes! Add both games to Cart and book together. Total rent + deposit will be shown together. 2+ games pe 10% OFF bhi milega.</p></details>
-    <details class="py-4"><summary class="flex justify-between font-semibold">Rent per day hai ya per hour?<span class="plus text-xl">+</span></summary><p class="mt-2 text-sm text-[#4a463f]">Per Day hai, aur 1 Day = 24 Hours. 2 din pe 10% OFF, 3 din pe 17% OFF, 1 week pe 43% OFF. Full pricing ke liye upar Pricing button dabao.</p></details>
-    <details class="py-4"><summary class="flex justify-between font-semibold">Referral code kaise kaam karta hai?<span class="plus text-xl">+</span></summary><p class="mt-2 text-sm text-[#4a463f]">TRIUMPH50 dalo to ₹50 OFF. Apna code dost ko do, usko bhi ₹50 OFF aur tumhe bhi agle booking pe ₹50 OFF.</p></details>
+    <details class="py-4"><summary class="flex justify-between font-semibold">Can I book 2 games together?<span class="plus text-xl">+</span></summary><p class="mt-2 text-sm text-[#4a463f]">Yes! Add both games to Cart and book together. Total rent + deposit will be shown together. 2+ games get 10% OFF as well.</p></details>
+    <details class="py-4"><summary class="flex justify-between font-semibold">Is rent per day or per hour?<span class="plus text-xl">+</span></summary><p class="mt-2 text-sm text-[#4a463f]">Rent is per day, and 1 Day = 24 Hours. 2 days get 10% OFF, 3 days get 17% OFF, 1 week gets 43% OFF. Tap Pricing button above for full pricing.</p></details>
+    <details class="py-4"><summary class="flex justify-between font-semibold">How does the referral code work?<span class="plus text-xl">+</span></summary><p class="mt-2 text-sm text-[#4a463f]">Enter TRIUMPH50 to get ₹50 OFF. Share your code with a friend, they also get ₹50 OFF and you get ₹50 OFF on your next booking.</p></details>
   </div></div></section>
 <footer class="bg-ink text-white pb-20 md:pb-0"><div class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-8 text-sm">
   <div><p class="font-head font-bold text-xl">TRIUMPH GAMES</p><p class="mt-2 text-white/70">Premium Games on Rent, Delivered to Your Doorstep</p></div>
@@ -138,7 +138,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
   <p class="text-xs text-[#6b665c] mt-1">Book as many games together as you want. Days will be same for all.</p>
   <div class="mt-4 flex gap-2 items-center"><label class="l !mb-0">Days:</label><input id="cartDays" type="number" min="1" max="30" value="1" class="inp !w-24"><label class="l !mb-0">Date:</label><input id="cartDate" type="date" class="inp !w-40"></div>
   <div id="cartItems" class="mt-4 grid gap-3"></div>
-  <div class="mt-3 grid gap-2"><input id="cartRef" class="inp" placeholder="Referral Code? TRIUMPH50 = ₹50 OFF"><label class="flex gap-2 items-center text-sm"><input type="checkbox" id="cartLoyalty"> ⭐ Loyalty OFF (3rd booking pe 20% extra)</label></div>
+  <div class="mt-3 grid gap-2"><input id="cartRef" class="inp" placeholder="Referral Code? TRIUMPH50 = ₹50 OFF"><label class="flex gap-2 items-center text-sm"><input type="checkbox" id="cartLoyalty"> ⭐ Loyalty OFF (20% extra on 3rd booking)</label></div>
   <div id="cartTotal" class="mt-4 rounded-xl bg-paper border border-[#e4dfd6] p-4 text-sm"></div>
   <div class="flex gap-2 mt-4"><button id="cartClear" class="btn-line rounded-full px-5 py-3 text-sm flex-1">Clear Cart</button><button id="cartCheckout" class="btn-gold rounded-full px-5 py-3 text-sm flex-1">Checkout & Book →</button></div>
 </div></div>
@@ -146,23 +146,21 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
   <div class="max-w-3xl mx-auto my-4 md:my-10 px-3">
     <div class="card p-5 bg-[#111] text-white relative">
       <button onclick="closeCombo()" class="absolute top-3 right-4 text-2xl text-white">×</button>
-      <h2 class="font-head font-bold text-2xl pr-8">Combo Builder - Apna Combo Banao 🎲</h2>
-      <p class="text-sm text-white/70 mt-1">2+ game select karo, auto 10% OFF. 3rd booking pe extra Loyalty OFF.</p>
+      <h2 class="font-head font-bold text-2xl pr-8">Combo Builder - Build Your Combo 🎲</h2>
+      <p class="text-sm text-white/70 mt-1">Select 2+ games, get automatic 10% OFF. Extra Loyalty OFF on 3rd booking.</p>
       <div id="comboList" class="grid md:grid-cols-2 gap-3 mt-4"></div>
-      <div class="flex flex-wrap gap-4 items-center mt-4"><label class="flex gap-2 items-center text-sm"><input type="checkbox" id="useLoyalty" onchange="renderCombo()"> ⭐ Loyalty OFF use karo (3rd booking pe 20% extra)</label></div>
-      <div id="comboTotal" class="mt-4 bg-white text-black rounded-xl p-4 text-sm font-semibold">Combo select karo...</div>
+      <div class="flex flex-wrap gap-4 items-center mt-4"><label class="flex gap-2 items-center text-sm"><input type="checkbox" id="useLoyalty" onchange="renderCombo()"> ⭐ Use Loyalty OFF (20% extra on 3rd booking)</label></div>
+      <div id="comboTotal" class="mt-4 bg-white text-black rounded-xl p-4 text-sm font-semibold">Select a combo...</div>
       <div class="flex gap-2 mt-3"><input id="refCodeInput" class="inp !bg-white" placeholder="Referral Code? TRIUMPH50 = ₹50 OFF"><button onclick="applyCombo()" class="btn-gold rounded-full px-6 py-3 text-sm shrink-0">Add Combo to Cart →</button></div>
     </div>
   </div>
 </div>
-
-<!-- PRICING POPUP - Chota button, click pe pura scale -->
 <div id="pricingModal" hidden class="fixed inset-0 z-[70] bg-black/60 overflow-y-auto">
   <div class="max-w-3xl mx-auto my-4 md:my-10 px-3">
     <div class="card p-5 md:p-6 relative">
       <button onclick="closePricing()" class="absolute top-3 right-4 text-2xl">×</button>
       <h2 class="font-head font-bold text-2xl pr-8">💰 Full Pricing - Per Day (24 Hours)</h2>
-      <p class="text-sm text-[#4a463f] mt-1">1 Day = 24 Hours. Jitne zyada din, utna sasta. 2 Days pe 10% OFF, 3 Days pe 17% OFF, 1 Week pe 43% OFF.</p>
+      <p class="text-sm text-[#4a463f] mt-1">1 Day = 24 Hours. The longer you rent, the cheaper it gets. 2 Days get 10% OFF, 3 Days get 17% OFF, 1 Week gets 43% OFF.</p>
       <div class="overflow-x-auto mt-4"><table class="pricing-table w-full">
         <tr><th>Game</th><th>1 Day</th><th>2 Days</th><th>3 Days</th><th>Weekend</th><th>1 Week</th><th>Deposit</th></tr>
         <tr><td><b>Poker Set Premium</b></td><td>₹400</td><td>₹720</td><td>₹1000</td><td>₹880</td><td>₹1600</td><td>₹1500</td></tr>
@@ -173,7 +171,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
         <tr><td><b>Party Combo</b></td><td>₹550</td><td>₹990</td><td>₹1375</td><td>₹1210</td><td>₹2200</td><td>₹1500</td></tr>
       </table></div>
       <div class="grid md:grid-cols-2 gap-3 mt-4 text-sm">
-        <div class="bg-[#F7F4EF] rounded-xl p-4"><b>🚚 Delivery Charge</b><br>Loni Kalbhor - FREE<br>Hadapsar / Fatima Nagar - ₹50<br>Usse dur - ₹100</div>
+        <div class="bg-[#F7F4EF] rounded-xl p-4"><b>🚚 Delivery Charge</b><br>Loni Kalbhor - FREE<br>Hadapsar / Fatima Nagar - ₹50<br>Other areas - ₹100</div>
         <div class="bg-[#F7F4EF] rounded-xl p-4"><b>⏰ Late Fee</b><br>1-2 hrs late - ₹50<br>3-6 hrs late - ₹100<br>Full day late - 1 Day rent</div>
       </div>
       <div class="bg-[#111] text-white rounded-xl p-4 mt-4 text-sm"><b>🎁 Extra Discounts:</b> Combo 2+ games = 10% OFF • Referral TRIUMPH50 = ₹50 OFF • 3rd Booking Loyalty = 20% OFF</div>
@@ -181,7 +179,6 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     </div>
   </div>
 </div>
-
 <div id="admin" hidden>
   <div id="gate" class="min-h-screen flex items-center justify-center p-4">
     <form id="gateForm" class="card w-full max-w-sm p-8">
@@ -214,7 +211,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
           <div class="flex gap-2 text-sm"><button id="reset" class="btn-line rounded-full px-4 py-2.5">Reset to Default</button><button id="addBtn" class="btn-gold rounded-full px-5 py-2.5">Add Game</button></div></div>
         <div id="list" class="mt-6 card divide-y divide-[#eee9df]"></div></section>
       <section id="v-book" class="view" hidden><h1 class="font-head font-bold text-3xl">Bookings</h1><div id="bList" class="mt-6 card divide-y divide-[#eee9df]"></div></section>
-      <section id="v-reviews" class="view" hidden><h1 class="font-head font-bold text-3xl">Reviews</h1><p class="text-sm text-[#6b665c] mt-1">Customer ne jo review dala hai, yaha se Edit / Hide / Delete kar sakte ho.</p><div id="rvAdminList" class="mt-6 grid gap-4"></div></section>
+      <section id="v-reviews" class="view" hidden><h1 class="font-head font-bold text-3xl">Reviews</h1><p class="text-sm text-[#6b665c] mt-1">Reviews posted by customers can be Edited / Hidden / Deleted from here.</p><div id="rvAdminList" class="mt-6 grid gap-4"></div></section>
       <section id="v-chat" class="view" hidden><h1 class="font-head font-bold text-3xl">Support chats</h1><div class="mt-6 grid md:grid-cols-[260px_1fr] gap-4"><div id="chList" class="card max-h-[60vh] overflow-y-auto"></div><div id="chView" class="card p-4 min-h-[200px]"></div></div></section>
       <section id="v-set" class="view" hidden><h1 class="font-head font-bold text-3xl">Settings</h1>
         <form id="setForm" class="card mt-6 p-5 md:p-6 grid md:grid-cols-2 gap-4">
@@ -274,7 +271,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
       <p id="emailVerifiedMsg" hidden class="text-sm font-semibold mt-2" style="color:#2d5a1b">✅ Email Verified</p>
     </div>
     <div><label class="l">Delivery address</label><textarea id="b_addr" rows="2" class="inp" required placeholder="Flat, building, area, landmark"></textarea></div>
-    <div class="grid gap-2"><input id="b_ref" class="inp" placeholder="Referral Code? TRIUMPH50 = ₹50 OFF"><label class="flex gap-2 items-center text-sm"><input type="checkbox" id="b_loyalty"> ⭐ Loyalty OFF use karo (3rd booking pe 20% extra)</label></div>
+    <div class="grid gap-2"><input id="b_ref" class="inp" placeholder="Referral Code? TRIUMPH50 = ₹50 OFF"><label class="flex gap-2 items-center text-sm"><input type="checkbox" id="b_loyalty"> ⭐ Loyalty OFF - Use on 3rd booking for 20% extra</label></div>
     <div id="b_sum" class="rounded-xl bg-paper border border-[#e4dfd6] p-4 text-sm"></div>
     <button class="btn-gold rounded-full py-3.5 text-sm">Confirm booking</button>
   </form>
@@ -373,10 +370,10 @@ function getDiscounts(rent, itemsCount, refCode, useLoyalty, phone){
 function copyRef(){ const v=$('myRef').value; try{navigator.clipboard.writeText(v);}catch(e){} toast('Code copied: '+v+' - Share on WhatsApp!'); }
 function checkAvail(){
   const d=$('availDate').value, gid=$('availGame').value;
-  const g=games.find(x=>x.id===gid); if(!g||!d){ $('availResult').textContent='Pehle date aur game select karo'; return; }
+  const g=games.find(x=>x.id===gid); if(!g||!d){ $('availResult').textContent='Please select date and game first'; return; }
   const booked = bookings.some(b=>b.date===d && (b.gameId===gid || (b.cartItems||[]).join(' ').includes(g.name)) && b.status!=='Cancelled');
-  if(booked){ $('availResult').textContent='❌ '+g.name+' '+d+' ko BOOKED hai. Dusri date try karo.'; $('availResult').style.color='red'; }
-  else { $('availResult').textContent='✅ '+g.name+' '+d+' ko AVAILABLE hai! Abhi Book Karo.'; $('availResult').style.color='green'; }
+  if(booked){ $('availResult').textContent='❌ '+g.name+' is BOOKED on '+d+'. Please try another date.'; $('availResult').style.color='red'; }
+  else { $('availResult').textContent='✅ '+g.name+' is AVAILABLE on '+d+'! Book Now.'; $('availResult').style.color='green'; }
 }
 function openCombo(){ renderCombo(); $('comboModal').hidden=false; document.body.style.overflow='hidden'; }
 function closeCombo(){ $('comboModal').hidden=true; document.body.style.overflow=''; }
@@ -387,13 +384,13 @@ function renderCombo(){
   const rent=items.reduce((s,g)=>s+g.price,0);
   const useLoy=$('useLoyalty')?.checked;
   const disc=getDiscounts(rent, items.length, '', useLoy, '');
-  if(!items.length){ $('comboTotal').innerHTML='Combo select karo...'; return; }
+  if(!items.length){ $('comboTotal').innerHTML='Select a combo...'; return; }
   $('comboTotal').innerHTML=`${items.length} game(s) • Rent ${inr(rent)}<br>Combo 10% OFF: -${inr(disc.comboDisc)} ${useLoy?`<br>Loyalty 20%: -${inr(disc.loyaltyDisc)}`:''}<br><b>Final Rent: ${inr(disc.finalRent)} + Deposit ${inr(items.reduce((s,g)=>s+g.deposit,0))}</b>`;
 }
 function toggleCombo(id){ if(comboSel.has(id)) comboSel.delete(id); else comboSel.add(id); renderCombo(); }
 function applyCombo(){
   const items=[...comboSel].map(id=>games.find(x=>x.id===id)).filter(Boolean);
-  if(!items.length){ toast('Pehle combo me game select karo'); return; }
+  if(!items.length){ toast('Please select a game for combo first'); return; }
   const ref=$('refCodeInput').value;
   if(ref.trim().toUpperCase()==='TRIUMPH50') $('cartRef').value='TRIUMPH50';
   if($('useLoyalty')?.checked) $('cartLoyalty').checked=true;
@@ -576,7 +573,7 @@ $('cartCheckout').onclick=()=>{
   closeCart(); openBook(null, date, d, true);
 };
 if($('rv_file')) $('rv_file').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1,800/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=im.width*k; c.height=im.height*k; c.getContext('2d').drawImage(im,0,0,c.width,c.height); rvPhotoData=c.toDataURL('image/jpeg',.72); const p=$('rv_prev'); p.src=rvPhotoData; p.classList.remove('hidden'); }; im.src=r.result; }; r.readAsDataURL(f); };
-if($('reviewForm')) $('reviewForm').onsubmit=e=>{ e.preventDefault(); const name=$('rv_name').value.trim(); const text=$('rv_text').value.trim(); if(!name||!text){ toast('Naam aur Review likhna zaroori hai'); return; } userReviews.unshift({id:'r'+Date.now(), name, area:$('rv_area').value.trim(), game:$('rv_game').value, star:+$('rv_star').value, text, photo:rvPhotoData, hidden:false}); rvPhotoData=''; saveReviews(); renderReviews(); renderReviewsAdmin(); $('reviewForm').reset(); const p=$('rv_prev'); if(p) p.classList.add('hidden'); $('rvMsg').textContent='✅ Review post ho gaya! Thank you!'; toast('Review posted ✅'); };
+if($('reviewForm')) $('reviewForm').onsubmit=e=>{ e.preventDefault(); const name=$('rv_name').value.trim(); const text=$('rv_text').value.trim(); if(!name||!text){ toast('Name and Review are required'); return; } userReviews.unshift({id:'r'+Date.now(), name, area:$('rv_area').value.trim(), game:$('rv_game').value, star:+$('rv_star').value, text, photo:rvPhotoData, hidden:false}); rvPhotoData=''; saveReviews(); renderReviews(); renderReviewsAdmin(); $('reviewForm').reset(); const p=$('rv_prev'); if(p) p.classList.add('hidden'); $('rvMsg').textContent='✅ Review posted! Thank you!'; toast('Review posted ✅'); };
 function openBook(id,date,days,fromCart){
   cartMode = !!fromCart;
   const av=sortedGames().filter(g=>g.available);if(!av.length){toast('No games are available right now.');return}
