@@ -60,10 +60,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     <div class="mt-3 inline-block bg-ink text-white rounded-xl px-5 py-3 shadow-lg"><p class="text-xs text-white/70">Poker set from</p><p class="font-head font-bold text-2xl"><span id="heroPrice">&#8377;400</span><span class="text-sm font-normal">/Day</span></p></div>
   </div>
 </section>
-
-<!-- LIVE AVAILABILITY - ab sirf ye rahega beech me, chota sa -->
 <section class="max-w-6xl mx-auto px-4 py-6"><div class="card p-5"><h2 class="font-head font-bold text-2xl">Check Live Availability 📅</h2><p class="text-sm text-[#4a463f] mt-1">Date daalo, pata chal jayega kaunsa game free hai.</p><div class="grid md:grid-cols-3 gap-3 mt-4"><div><label class="l">Date</label><input id="availDate" type="date" class="inp"></div><div><label class="l">Game</label><select id="availGame" class="inp"></select></div><button onclick="checkAvail()" class="btn-gold rounded-lg px-6 py-3 text-sm self-end">Check Availability</button></div><p id="availResult" class="mt-3 font-semibold text-sm"></p></div></section>
-
 <section id="games" class="max-w-6xl mx-auto px-4 py-14">
   <h2 class="font-head font-bold text-3xl md:text-4xl tracking-tight">Pick your game</h2>
   <p class="mt-2 text-[#4a463f]">Choose games, add to cart, and book them all together. You can book 2-3 games at once.</p>
@@ -88,12 +85,29 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
       <li class="border-l-2 border-gold pl-3">Late fee of &#8377;100 per extra day</li><li class="border-l-2 border-gold pl-3">Damage or missing items are deducted from the deposit</li>
       <li class="border-l-2 border-gold pl-3">Combo: 2+ games = 10% OFF on rent</li><li class="border-l-2 border-gold pl-3">Referral TRIUMPH50 = ₹50 OFF | 3rd booking = Loyalty OFF</li></ul></div>
 </div></section>
+
+<!-- REVIEWS - CUSTOMER KHUD DALEGA + PHOTO UPLOAD -->
 <section id="reviews" class="max-w-6xl mx-auto px-4 py-14">
-  <h2 class="font-head font-bold text-3xl md:text-4xl tracking-tight">What our customers say 📸</h2>
-  <p class="mt-2 text-[#4a463f] text-sm">Real photos from real parties in Loni Kalbhor, Hadapsar & Fatima Nagar.</p>
+  <h2 class="font-head font-bold text-3xl md:text-4xl tracking-tight">What our customers say</h2>
+  <p class="mt-2 text-[#4a463f] text-sm">Real reviews from Loni Kalbhor, Hadapsar & Fatima Nagar.</p>
   <div id="reviewGrid" class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  <div class="card mt-6 p-4 text-sm">Apni photo bhejo WhatsApp pe, hum yaha laga denge! <b>Photo bhejne pe agle booking pe ₹50 OFF.</b></div>
+
+  <!-- Customer Review Form -->
+  <div class="card mt-10 p-5 md:p-6">
+    <h3 class="font-head font-bold text-xl">Share your experience</h3>
+    <p class="text-sm text-[#6b665c] mt-1">Game liya tha? Apna review likho. Photo ho to upload karo, nahi ho to bina photo ke bhi chalega.</p>
+    <form id="reviewForm" class="grid md:grid-cols-2 gap-4 mt-4">
+      <div><label class="l">Your Name *</label><input id="rv_name" class="inp" required placeholder="Ex: Rohan"></div>
+      <div><label class="l">Area</label><input id="rv_area" class="inp" placeholder="Ex: Loni Kalbhor"></div>
+      <div><label class="l">Which Game?</label><select id="rv_game" class="inp"></select></div>
+      <div><label class="l">Rating</label><select id="rv_star" class="inp"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option></select></div>
+      <div class="md:col-span-2"><label class="l">Your Review *</label><textarea id="rv_text" rows="3" class="inp" required placeholder="Kaisa laga set? Delivery time pe aayi?"></textarea></div>
+      <div class="md:col-span-2"><label class="l">Photo (Optional)</label><input id="rv_file" type="file" accept="image/*" class="text-sm"><img id="rv_prev" class="hidden w-24 h-24 rounded-lg object-cover border mt-2"><p class="text-xs text-[#6b665c] mt-1">Photo nahi hai to khali chhod do, sirf text review bhi post ho jayega.</p></div>
+      <div class="md:col-span-2"><button class="btn-ink rounded-full px-6 py-3 text-sm">Post Review →</button><span id="rvMsg" class="text-sm text-green-700 ml-3"></span></div>
+    </form>
+  </div>
 </section>
+
 <section id="faq" class="bg-white border-y border-[#e4dfd6]"><div class="max-w-3xl mx-auto px-4 py-14">
   <h2 class="font-head font-bold text-3xl md:text-4xl tracking-tight">Questions, answered</h2>
   <div class="mt-8 divide-y divide-[#e4dfd6] border-y border-[#e4dfd6]">
@@ -127,8 +141,6 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
   <div id="cartTotal" class="mt-4 rounded-xl bg-paper border border-[#e4dfd6] p-4 text-sm"></div>
   <div class="flex gap-2 mt-4"><button id="cartClear" class="btn-line rounded-full px-5 py-3 text-sm flex-1">Clear Cart</button><button id="cartCheckout" class="btn-gold rounded-full px-5 py-3 text-sm flex-1">Checkout & Book →</button></div>
 </div></div>
-
-<!-- COMBO POPUP - ab ye popup me khulega, beech me nahi -->
 <div id="comboModal" hidden class="fixed inset-0 z-[70] bg-black/60 overflow-y-auto">
   <div class="max-w-3xl mx-auto my-4 md:my-10 px-3">
     <div class="card p-5 bg-[#111] text-white relative">
@@ -142,7 +154,6 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     </div>
   </div>
 </div>
-
 <div id="admin" hidden>
   <div id="gate" class="min-h-screen flex items-center justify-center p-4">
     <form id="gateForm" class="card w-full max-w-sm p-8">
@@ -161,6 +172,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
         <button data-v="dash" class="nav flex-1 md:flex-none text-left rounded-lg px-4 py-2.5">Dashboard</button>
         <button data-v="games" class="nav flex-1 md:flex-none text-left rounded-lg px-4 py-2.5">Games</button>
         <button data-v="book" class="nav flex-1 md:flex-none text-left rounded-lg px-4 py-2.5">Bookings</button>
+        <button data-v="reviews" class="nav flex-1 md:flex-none text-left rounded-lg px-4 py-2.5">Reviews</button>
         <button data-v="chat" class="nav flex-1 md:flex-none text-left rounded-lg px-4 py-2.5">Chats</button>
         <button data-v="set" class="nav flex-1 md:flex-none text-left rounded-lg px-4 py-2.5">Settings</button></nav>
       <div class="hidden md:flex mt-auto flex-col gap-2 text-sm"><a href="#" class="btn-line rounded-lg px-4 py-2.5 text-center">View website</a><button id="logout2" class="text-[#6b665c] py-2">Sign out</button></div>
@@ -174,6 +186,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
           <div class="flex gap-2 text-sm"><button id="reset" class="btn-line rounded-full px-4 py-2.5">Reset to Default</button><button id="addBtn" class="btn-gold rounded-full px-5 py-2.5">Add Game</button></div></div>
         <div id="list" class="mt-6 card divide-y divide-[#eee9df]"></div></section>
       <section id="v-book" class="view" hidden><h1 class="font-head font-bold text-3xl">Bookings</h1><div id="bList" class="mt-6 card divide-y divide-[#eee9df]"></div></section>
+      <section id="v-reviews" class="view" hidden><h1 class="font-head font-bold text-3xl">Reviews</h1><p class="text-sm text-[#6b665c] mt-1">Customer ne jo review dala hai, yaha se Delete ya Hide kar sakte ho. Naya review bhi yaha se add kar sakte ho.</p><div id="rvAdminList" class="mt-6 grid gap-4"></div></section>
       <section id="v-chat" class="view" hidden><h1 class="font-head font-bold text-3xl">Support chats</h1><div class="mt-6 grid md:grid-cols-[260px_1fr] gap-4"><div id="chList" class="card max-h-[60vh] overflow-y-auto"></div><div id="chView" class="card p-4 min-h-[200px]"></div></div></section>
       <section id="v-set" class="view" hidden><h1 class="font-head font-bold text-3xl">Settings</h1>
         <form id="setForm" class="card mt-6 p-5 md:p-6 grid md:grid-cols-2 gap-4">
@@ -243,6 +256,40 @@ const DEF=()=>[
  mk('g4','Rummy Card Set','rummy','Plastic coated cards with score sheets for long sessions.',['Card Decks','Score Sheets'],150,500,'Party Combo'),
  mk('g5','Ludo + Board Games Combo','ludo','Classic family and hostel favourites in one bag.',['Ludo','Snakes and Ladders','Dice'],200,500,'Board Games'),
  mk('g6','Party Games Combo','party','Poker, cards and board games together for bigger gatherings.',['Poker Set','Cards','Board Games'],550,1500,'Party Combo')];
+// ===== REVIEWS SYSTEM - Customer + Admin =====
+let userReviews=[];
+try{ userReviews=JSON.parse(localStorage.getItem('tg_reviews')||'[]'); }catch(e){ userReviews=[]; }
+if(!userReviews.length){
+  userReviews=[
+    {id:'r1',name:'Rohan Deshmukh',area:'Loni Kalbhor',game:'500Pc Premium Poker Set',star:5,text:'Booked the poker set for a hostel night. Chips felt heavy and proper, nothing like the cheap ones. Delivered in 2 hours.',photo:'',hidden:false},
+    {id:'r2',name:'Sneha Patil',area:'Hadapsar',game:'Carrom Board Full Size',star:5,text:'Carrom board was in perfect condition. Deposit came back on UPI within an hour of pickup.',photo:'',hidden:false},
+    {id:'r3',name:'Aditya Kulkarni',area:'Fatima Nagar',game:'Party Games Combo',star:5,text:'Took the party combo for my roommate’s birthday. Everything was counted and clean. Will book again.',photo:'',hidden:false},
+    {id:'r4',name:'Mayur Jadhav',area:'Loni Kalbhor',game:'500Pc Premium Poker Set',star:5,text:'Same day booking worked. I messaged at 3 PM and the set was at my door by 6.',photo:'',hidden:false},
+    {id:'r5',name:'Pooja Shinde',area:'Hadapsar',game:'Chess Wooden Premium',star:5,text:'Chess set is solid wood, not plastic. Good for our college club meeting.',photo:'',hidden:false},
+    {id:'r6',name:'Karan Bhosale',area:'Loni Kalbhor',game:'Party Games Combo',star:5,text:'Clear rules, fair deposit and no hidden charges. Support replied quickly.',photo:'',hidden:false}
+  ];
+  try{ localStorage.setItem('tg_reviews',JSON.stringify(userReviews)); }catch(e){}
+}
+let rvPhotoData='';
+function saveReviews(){ try{ localStorage.setItem('tg_reviews',JSON.stringify(userReviews)); }catch(e){} }
+function renderReviews(){
+  const grid=document.getElementById('reviewGrid'); if(!grid) return;
+  const show=userReviews.filter(r=>!r.hidden);
+  if(!show.length){ grid.innerHTML='<p class="text-sm text-[#6b665c]">No reviews yet. Be the first to share!</p>'; return; }
+  grid.innerHTML=show.map(r=>{
+    const stars='★'.repeat(r.star||5)+'☆'.repeat(5-(r.star||5));
+    const photoHtml=r.photo?`<img src="${r.photo}" class="w-full h-44 object-cover" alt="Customer photo">`:'';
+    return `<figure class="card overflow-hidden">${photoHtml}<div class="p-6"><p class="text-gold text-sm tracking-widest">${stars}</p><blockquote class="mt-3 text-sm leading-relaxed">${esc(r.text)}</blockquote><figcaption class="mt-4 text-sm"><b>${esc(r.name)}</b><br><span class="text-[#6b665c] text-xs">${esc(r.area||'')} • ${esc(r.game||'')}</span></figcaption></div></figure>`;
+  }).join('');
+}
+function renderReviewsAdmin(){
+  const box=document.getElementById('rvAdminList'); if(!box) return;
+  if(!userReviews.length){ box.innerHTML='<p class="text-sm text-[#6b665c]">No reviews yet.</p>'; return; }
+  box.innerHTML=userReviews.map(r=>`<div class="card p-4 flex gap-4 items-start"><div class="flex-1"><p class="font-semibold text-sm">${esc(r.name)} <span class="text-xs text-[#6b665c]">• ${esc(r.area)} • ${esc(r.game)} • ${'★'.repeat(r.star||5)}</span> ${r.hidden?'<span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full">HIDDEN</span>':''}</p><p class="text-sm mt-1">${esc(r.text)}</p>${r.photo?`<img src="${r.photo}" class="w-20 h-20 object-cover rounded-lg mt-2">`:''}</div><div class="flex flex-col gap-2 shrink-0"><button onclick="toggleReview('${r.id}')" class="btn-line rounded-full px-4 py-2 text-xs">${r.hidden?'Show':'Hide'}</button><button onclick="deleteReview('${r.id}')" class="rounded-full px-4 py-2 text-xs border border-red-200 text-red-700 bg-white">Delete</button></div></div>`).join('');
+}
+function toggleReview(id){ const r=userReviews.find(x=>x.id===id); if(r){ r.hidden=!r.hidden; saveReviews(); renderReviews(); renderReviewsAdmin(); toast(r.hidden?'Review hidden':'Review shown'); } }
+function deleteReview(id){ ask('Delete this review?',()=>{ userReviews=userReviews.filter(x=>x.id!==id); saveReviews(); renderReviews(); renderReviewsAdmin(); toast('Review deleted'); }); }
+
 let games=[],bookings=[],chats=[],settings={},cat='All',editId=null,imgData='';
 let emailVerified=false;
 let cart=[];
@@ -433,8 +480,9 @@ function renderSite(){
   const cur=$('selGame').value;
   $('selGame').innerHTML=ordered.filter(g=>g.available).map(g=>`<option value="${esc(g.id)}" ${g.id===cur?'selected':''}>${esc(g.name)} - ${inr(g.price)}/day</option>`).join('');
   if($('availGame')) $('availGame').innerHTML=ordered.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
+  if($('rv_game')) $('rv_game').innerHTML=ordered.map(g=>`<option>${esc(g.name)}</option>`).join('');
   if($('availDate') && !$('availDate').value) $('availDate').value=iso;
-  renderCombo();
+  renderCombo(); renderReviews();
   updateCartUI();
 }
 $('selDate').min=iso;$('selDate').value=iso;
@@ -467,14 +515,9 @@ $('cartCheckout').onclick=()=>{
   if($('cartLoyalty').checked) $('b_loyalty').checked=true;
   closeCart(); openBook(null, date, d, true);
 };
-const R=[
- ['Rohan Deshmukh','Student, Loni Kalbhor','Booked the poker set for a hostel night. Chips felt heavy and proper, nothing like the cheap ones. Delivered in 2 hours.','https://picsum.photos/seed/pokerparty/800/500'],
- ['Sneha Patil','Student, Hadapsar','Carrom board was in perfect condition. Deposit came back on UPI within an hour of pickup.','https://picsum.photos/seed/carromparty/800/500'],
- ['Aditya Kulkarni','Engineering student, Fatima Nagar','Took the party combo for my roommate’s birthday. Everything was counted and clean. Will book again.','https://picsum.photos/seed/partygames/800/500'],
- ['Mayur Jadhav','Loni Kalbhor','Same day booking worked. I messaged at 3 PM and the set was at my door by 6.','https://picsum.photos/seed/gamenight/800/500'],
- ['Pooja Shinde','Hadapsar','Chess set is solid wood, not plastic. Good for our college club meeting.','https://picsum.photos/seed/chessparty/800/500'],
- ['Karan Bhosale','Student, Loni Kalbhor','Clear rules, fair deposit and no hidden charges. Support replied quickly.','https://picsum.photos/seed/cardsnight/800/500']];
-$('reviewGrid').innerHTML=R.map(r=>`<figure class="card overflow-hidden"><img src="${r[3]}" alt="Customer photo - ${esc(r[0])}" class="w-full h-44 object-cover"><div class="p-6"><p class="text-gold text-sm tracking-widest">&#9733;&#9733;&#9733;&#9733;&#9733;</p><blockquote class="mt-3 text-sm leading-relaxed">${esc(r[2])}</blockquote><figcaption class="mt-4 text-sm"><b>${esc(r[0])}</b><br><span class="text-[#6b665c] text-xs">${esc(r[1])} • 📸 Verified Photo Review</span></figcaption></div></figure>`).join('');
+// Review Form Handlers
+if($('rv_file')) $('rv_file').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1,800/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=im.width*k; c.height=im.height*k; c.getContext('2d').drawImage(im,0,0,c.width,c.height); rvPhotoData=c.toDataURL('image/jpeg',.72); const p=$('rv_prev'); p.src=rvPhotoData; p.classList.remove('hidden'); }; im.src=r.result; }; r.readAsDataURL(f); };
+if($('reviewForm')) $('reviewForm').onsubmit=e=>{ e.preventDefault(); const name=$('rv_name').value.trim(); const text=$('rv_text').value.trim(); if(!name||!text){ toast('Naam aur Review likhna zaroori hai'); return; } userReviews.unshift({id:'r'+Date.now(), name, area:$('rv_area').value.trim(), game:$('rv_game').value, star:+$('rv_star').value, text, photo:rvPhotoData, hidden:false}); rvPhotoData=''; saveReviews(); renderReviews(); renderReviewsAdmin(); $('reviewForm').reset(); const p=$('rv_prev'); if(p) p.classList.add('hidden'); $('rvMsg').textContent='✅ Review post ho gaya! Thank you!'; toast('Review posted ✅'); };
 function openBook(id,date,days,fromCart){
   cartMode = !!fromCart;
   const av=sortedGames().filter(g=>g.available);if(!av.length){toast('No games are available right now.');return}
@@ -540,6 +583,7 @@ function renderAdmin(){
     <div class="flex gap-1 text-xs"><button data-a="up" data-id="${esc(g.id)}" ${idx===0?'disabled':''} class="btn-line rounded-full px-3 py-2 ${idx===0?'opacity-40':''}">↑</button><button data-a="down" data-id="${esc(g.id)}" ${idx===ordered.length-1?'disabled':''} class="btn-line rounded-full px-3 py-2 ${idx===ordered.length-1?'opacity-40':''}">↓</button></div>
     <div class="flex gap-2 text-xs w-full md:w-auto"><button data-a="edit" data-id="${esc(g.id)}" class="btn-line rounded-full px-4 py-2">Edit</button><button data-a="dup" data-id="${esc(g.id)}" class="btn-line rounded-full px-4 py-2">Duplicate</button><button data-a="del" data-id="${esc(g.id)}" class="rounded-full px-4 py-2 border border-red-200 text-red-700 bg-white">Delete</button></div>
    </div>`).join(''):'<p class="p-8 text-center text-sm text-[#6b665c]">No games yet. Add your first game to show it on the website.</p>';
+  renderReviewsAdmin();
 }
 function renderBookings(){const st=['Pending','Confirmed','Delivered','Returned','Cancelled'];
   $('bList').innerHTML=bookings.length?bookings.map(b=>`<div class="p-4 text-sm grid gap-2">
@@ -666,7 +710,7 @@ window.testAdmin=function(){const keep=games,c=cat;cat='All';
   games=keep;cat=c;renderAll();
   const ok=added&&edited&&removed;console.log('Test Admin:',ok?'PASS':'FAIL',{added,edited,removed});$('testOut').textContent=ok?'Test passed: add, edit and delete update the catalog instantly.':'Test failed. See console.';return ok};
 $('testBtn').onclick=()=>window.testAdmin();
-load().then(()=>{renderAll();route(); updateCartUI(); renderCart();});
+load().then(()=>{renderAll();route(); updateCartUI(); renderCart(); renderReviews();});
 </script>
 </body>
 </html>
