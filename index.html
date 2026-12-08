@@ -23,6 +23,8 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
 .nav.on{background:#111;color:#fff}
 .ico{fill:none;stroke:#C9A227;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pricing-table th,.pricing-table td{padding:.6rem .5rem;text-align:left;font-size:.85rem;border-bottom:1px solid #e4dfd6;white-space:nowrap}
+.pricing-table th{background:#111;color:#fff}
 </style>
 </head>
 <body>
@@ -33,7 +35,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
       <img src="logo.jpg" alt="Triumph Games logo" width="42" height="42" class="shrink-0 w-[42px] h-[42px] rounded-full object-cover border border-[#e4dfd6]">
       <span class="leading-none"><span class="block font-head font-extrabold text-xl tracking-tight text-ink">TRIUMPH GAMES</span><span class="block text-[10px] tracking-[.18em] text-[#6b665c] mt-1">GAME RENTAL &bull; PUNE</span></span>
     </a>
-    <nav class="hidden md:flex gap-8 text-sm font-medium items-center"><a href="#games" class="hover:text-gold">Games</a><a href="#how" class="hover:text-gold">How it Works</a><a href="#reviews" class="hover:text-gold">Reviews</a><a href="#faq" class="hover:text-gold">FAQ</a><button onclick="openCombo()" class="bg-gold px-4 py-2 rounded-full font-semibold text-ink">🎲 Combo - 10% OFF</button></nav>
+    <nav class="hidden md:flex gap-6 text-sm font-medium items-center"><a href="#games" class="hover:text-gold">Games</a><a href="#how" class="hover:text-gold">How it Works</a><a href="#reviews" class="hover:text-gold">Reviews</a><a href="#faq" class="hover:text-gold">FAQ</a><button onclick="openPricing()" class="btn-line px-4 py-2 rounded-full text-sm font-semibold">💰 Pricing</button><button onclick="openCombo()" class="bg-gold px-4 py-2 rounded-full font-semibold text-ink">🎲 Combo - 10% OFF</button></nav>
     <div class="flex gap-2 items-center">
       <button id="cartBtn" class="relative btn-line text-sm px-4 py-2.5 rounded-full">🛒 Cart <span id="cartCount" class="absolute -top-1 -right-1 bg-gold text-black text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span></button>
       <a href="#games" class="btn-ink text-sm px-5 py-2.5 rounded-full">Book Now</a>
@@ -45,7 +47,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     <p class="text-sm font-medium text-[#6b665c] mb-4">Premium Games on Rent, Delivered to Your Doorstep</p>
     <h1 class="font-head font-extrabold text-4xl md:text-6xl leading-[1.05] tracking-tight">The Party Scene Is Set. We Will Bring The Game.</h1>
     <p class="mt-5 text-[#4a463f] max-w-md leading-relaxed">Same day delivery and pickup in <span class="areas">Loni Kalbhor, Hadapsar and Fatima Nagar</span>. Casino-grade poker sets, carrom, chess and party combos, cleaned and counted before every delivery.</p>
-    <div class="mt-7 flex flex-wrap gap-3"><a href="#games" class="btn-gold px-7 py-3.5 rounded-full">See games and prices</a><button onclick="openCombo()" class="px-7 py-3.5 rounded-full bg-ink text-white font-semibold">🎲 Build Combo - 10% OFF</button></div>
+    <div class="mt-7 flex flex-wrap gap-3"><a href="#games" class="btn-gold px-7 py-3.5 rounded-full">See games and prices</a><button onclick="openPricing()" class="px-6 py-3.5 rounded-full border border-ink font-semibold bg-white">💰 Full Pricing</button><button onclick="openCombo()" class="px-7 py-3.5 rounded-full bg-ink text-white font-semibold">🎲 Build Combo - 10% OFF</button></div>
     <div class="mt-6 card p-4 flex gap-3 items-center"><div class="flex-1"><p class="font-bold text-sm">🎁 Refer & Earn</p><p class="text-xs text-[#6b665c]">Code share karo, dost book kare to tumhe ₹50 OFF</p></div><input id="myRef" class="inp !w-28 text-center font-bold" readonly value="TRIUMPH50"><button onclick="copyRef()" class="btn-gold rounded-lg px-4 py-2 text-sm shrink-0">Copy</button></div>
     <dl class="mt-6 grid grid-cols-3 gap-4 max-w-md border-t border-[#d9d3c7] pt-6">
       <div><dt class="font-head font-bold text-2xl">500+</dt><dd class="text-xs text-[#6b665c]">Rentals done</dd></div>
@@ -57,13 +59,14 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     <div class="relative w-full rounded-2xl overflow-hidden bg-white border border-[#e4dfd6] shadow-xl flex items-center justify-center p-2">
       <img src="logo.jpg" alt="Triumph Games - Premium poker set" class="w-full h-auto object-contain">
     </div>
-    <div class="mt-3 inline-block bg-ink text-white rounded-xl px-5 py-3 shadow-lg"><p class="text-xs text-white/70">Poker set from</p><p class="font-head font-bold text-2xl"><span id="heroPrice">&#8377;400</span><span class="text-sm font-normal">/Day</span></p></div>
+    <div class="mt-3 inline-block bg-ink text-white rounded-xl px-5 py-3 shadow-lg"><p class="text-xs text-white/70">Poker set from</p><p class="font-head font-bold text-2xl"><span id="heroPrice">&#8377;400</span><span class="text-sm font-normal">/Day (24 Hours)</span></p></div>
+    <button onclick="openPricing()" class="mt-3 block text-sm underline font-semibold">See full pricing - 2 Days / 3 Days / 1 Week →</button>
   </div>
 </section>
 <section class="max-w-6xl mx-auto px-4 py-6"><div class="card p-5"><h2 class="font-head font-bold text-2xl">Check Live Availability 📅</h2><p class="text-sm text-[#4a463f] mt-1">Date daalo, pata chal jayega kaunsa game free hai.</p><div class="grid md:grid-cols-3 gap-3 mt-4"><div><label class="l">Date</label><input id="availDate" type="date" class="inp"></div><div><label class="l">Game</label><select id="availGame" class="inp"></select></div><button onclick="checkAvail()" class="btn-gold rounded-lg px-6 py-3 text-sm self-end">Check Availability</button></div><p id="availResult" class="mt-3 font-semibold text-sm"></p></div></section>
 <section id="games" class="max-w-6xl mx-auto px-4 py-14">
   <h2 class="font-head font-bold text-3xl md:text-4xl tracking-tight">Pick your game</h2>
-  <p class="mt-2 text-[#4a463f]">Choose games, add to cart, and book them all together. You can book 2-3 games at once.</p>
+  <p class="mt-2 text-[#4a463f]">Choose games, add to cart, and book them all together. You can book 2-3 games at once. <button onclick="openPricing()" class="underline font-semibold text-ink">Full Pricing Dekho →</button></p>
   <div class="card mt-6 p-4 grid md:grid-cols-[1fr_200px_auto] gap-3 items-end">
     <label class="l">Game<select id="selGame" class="inp mt-1"></select></label>
     <label class="l">Date<input id="selDate" type="date" class="inp mt-1"></label>
@@ -81,9 +84,11 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
   </div>
   <div class="mt-8 bg-ink text-white rounded-2xl p-6 md:p-8"><h3 class="font-head font-bold text-xl">Rental rules</h3>
     <ul class="mt-4 grid sm:grid-cols-2 gap-x-8 gap-y-3 text-sm text-white/85">
-      <li class="border-l-2 border-gold pl-3">Deposit is fully refundable on return</li><li class="border-l-2 border-gold pl-3">Valid ID proof required at delivery</li>
-      <li class="border-l-2 border-gold pl-3">Late fee of &#8377;100 per extra day</li><li class="border-l-2 border-gold pl-3">Damage or missing items are deducted from the deposit</li>
-      <li class="border-l-2 border-gold pl-3">Combo: 2+ games = 10% OFF on rent</li><li class="border-l-2 border-gold pl-3">Referral TRIUMPH50 = ₹50 OFF | 3rd booking = Loyalty OFF</li></ul></div>
+      <li class="border-l-2 border-gold pl-3">1 Day = 24 Hours. Extra hours ₹50/hr</li><li class="border-l-2 border-gold pl-3">Valid ID proof required at delivery</li>
+      <li class="border-l-2 border-gold pl-3">Late fee: 1-2 hrs ₹50, Full day = 1 Day rent</li><li class="border-l-2 border-gold pl-3">Damage or missing items are deducted from the deposit</li>
+      <li class="border-l-2 border-gold pl-3">Combo: 2+ games = 10% OFF on rent</li><li class="border-l-2 border-gold pl-3">Referral TRIUMPH50 = ₹50 OFF | 3rd booking = Loyalty OFF</li>
+      <li class="border-l-2 border-gold pl-3">Delivery: Loni Kalbhor FREE, Hadapsar/Fatima Nagar ₹50, Dur ₹100</li><li class="border-l-2 border-gold pl-3">2 Days 10% OFF, 3 Days 17% OFF, 1 Week 43% OFF</li></ul>
+    <button onclick="openPricing()" class="mt-5 bg-gold text-ink font-semibold rounded-full px-6 py-3 text-sm">💰 Full Pricing Dekho →</button></div>
 </div></section>
 <section id="reviews" class="max-w-6xl mx-auto px-4 py-14">
   <h2 class="font-head font-bold text-3xl md:text-4xl tracking-tight">What our customers say</h2>
@@ -111,6 +116,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     <details class="py-4"><summary class="flex justify-between font-semibold">What if chips or cards go missing?<span class="plus text-xl">+</span></summary><p class="mt-2 text-sm text-[#4a463f]">Every set is counted before delivery and at pickup. Missing or damaged items are deducted from the deposit at replacement cost.</p></details>
     <details class="py-4"><summary class="flex justify-between font-semibold">Can I book for the same day?<span class="plus text-xl">+</span></summary><p class="mt-2 text-sm text-[#4a463f]">Yes, if the game is available. Book before 6 PM for same day delivery.</p></details>
     <details class="py-4"><summary class="flex justify-between font-semibold">Can I book 2 games together?<span class="plus text-xl">+</span></summary><p class="mt-2 text-sm text-[#4a463f]">Yes! Add both games to Cart and book together. Total rent + deposit will be shown together. 2+ games pe 10% OFF bhi milega.</p></details>
+    <details class="py-4"><summary class="flex justify-between font-semibold">Rent per day hai ya per hour?<span class="plus text-xl">+</span></summary><p class="mt-2 text-sm text-[#4a463f]">Per Day hai, aur 1 Day = 24 Hours. 2 din pe 10% OFF, 3 din pe 17% OFF, 1 week pe 43% OFF. Full pricing ke liye upar Pricing button dabao.</p></details>
     <details class="py-4"><summary class="flex justify-between font-semibold">Referral code kaise kaam karta hai?<span class="plus text-xl">+</span></summary><p class="mt-2 text-sm text-[#4a463f]">TRIUMPH50 dalo to ₹50 OFF. Apna code dost ko do, usko bhi ₹50 OFF aur tumhe bhi agle booking pe ₹50 OFF.</p></details>
   </div></div></section>
 <footer class="bg-ink text-white pb-20 md:pb-0"><div class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-8 text-sm">
@@ -149,6 +155,33 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     </div>
   </div>
 </div>
+
+<!-- PRICING POPUP - Chota button, click pe pura scale -->
+<div id="pricingModal" hidden class="fixed inset-0 z-[70] bg-black/60 overflow-y-auto">
+  <div class="max-w-3xl mx-auto my-4 md:my-10 px-3">
+    <div class="card p-5 md:p-6 relative">
+      <button onclick="closePricing()" class="absolute top-3 right-4 text-2xl">×</button>
+      <h2 class="font-head font-bold text-2xl pr-8">💰 Full Pricing - Per Day (24 Hours)</h2>
+      <p class="text-sm text-[#4a463f] mt-1">1 Day = 24 Hours. Jitne zyada din, utna sasta. 2 Days pe 10% OFF, 3 Days pe 17% OFF, 1 Week pe 43% OFF.</p>
+      <div class="overflow-x-auto mt-4"><table class="pricing-table w-full">
+        <tr><th>Game</th><th>1 Day</th><th>2 Days</th><th>3 Days</th><th>Weekend</th><th>1 Week</th><th>Deposit</th></tr>
+        <tr><td><b>Poker Set Premium</b></td><td>₹400</td><td>₹720</td><td>₹1000</td><td>₹880</td><td>₹1600</td><td>₹1500</td></tr>
+        <tr><td><b>Carrom Full Size</b></td><td>₹250</td><td>₹450</td><td>₹625</td><td>₹550</td><td>₹1000</td><td>₹1000</td></tr>
+        <tr><td><b>Chess Wooden</b></td><td>₹150</td><td>₹270</td><td>₹375</td><td>₹330</td><td>₹600</td><td>₹500</td></tr>
+        <tr><td><b>Rummy / Cards</b></td><td>₹150</td><td>₹270</td><td>₹375</td><td>₹330</td><td>₹600</td><td>₹500</td></tr>
+        <tr><td><b>Ludo + Board Combo</b></td><td>₹200</td><td>₹360</td><td>₹500</td><td>₹440</td><td>₹800</td><td>₹500</td></tr>
+        <tr><td><b>Party Combo</b></td><td>₹550</td><td>₹990</td><td>₹1375</td><td>₹1210</td><td>₹2200</td><td>₹1500</td></tr>
+      </table></div>
+      <div class="grid md:grid-cols-2 gap-3 mt-4 text-sm">
+        <div class="bg-[#F7F4EF] rounded-xl p-4"><b>🚚 Delivery Charge</b><br>Loni Kalbhor - FREE<br>Hadapsar / Fatima Nagar - ₹50<br>Usse dur - ₹100</div>
+        <div class="bg-[#F7F4EF] rounded-xl p-4"><b>⏰ Late Fee</b><br>1-2 hrs late - ₹50<br>3-6 hrs late - ₹100<br>Full day late - 1 Day rent</div>
+      </div>
+      <div class="bg-[#111] text-white rounded-xl p-4 mt-4 text-sm"><b>🎁 Extra Discounts:</b> Combo 2+ games = 10% OFF • Referral TRIUMPH50 = ₹50 OFF • 3rd Booking Loyalty = 20% OFF</div>
+      <button onclick="closePricing();document.getElementById('games').scrollIntoView({behavior:'smooth'})" class="btn-gold w-full rounded-full py-3.5 text-sm mt-4">Book Now →</button>
+    </div>
+  </div>
+</div>
+
 <div id="admin" hidden>
   <div id="gate" class="min-h-screen flex items-center justify-center p-4">
     <form id="gateForm" class="card w-full max-w-sm p-8">
@@ -194,8 +227,6 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     </main>
   </div>
 </div>
-
-<!-- REVIEW EDIT POPUP -->
 <div id="rvEditModal" hidden class="fixed inset-0 z-[75] bg-black/60 overflow-y-auto"><div class="card max-w-lg mx-auto my-10 p-5 md:p-6">
   <div class="flex justify-between items-center"><h2 class="font-head font-bold text-xl">Edit Review</h2><button onclick="closeRvEdit()" class="text-2xl">×</button></div>
   <div class="grid gap-4 mt-4">
@@ -207,7 +238,6 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     <div class="flex gap-2"><button onclick="saveRvEdit()" class="btn-ink rounded-full px-6 py-3 text-sm flex-1">Save Changes</button><button onclick="closeRvEdit()" class="btn-line rounded-full px-6 py-3 text-sm flex-1">Cancel</button></div>
   </div>
 </div></div>
-
 <div id="modal" hidden class="fixed inset-0 z-[60] bg-black/50 overflow-y-auto">
   <form id="gForm" class="card max-w-xl mx-auto my-4 md:my-10 p-5 md:p-7 grid gap-4">
     <div class="flex justify-between items-center"><h2 id="mTitle" class="font-head font-bold text-2xl">Add Game</h2><button type="button" id="mClose" class="text-2xl leading-none px-2" aria-label="Close">&times;</button></div>
@@ -318,6 +348,8 @@ function saveRvEdit(){
   r.text=$('rvE_text').value.trim()||r.text;
   saveReviews(); renderReviews(); renderReviewsAdmin(); closeRvEdit(); toast('Review updated ✅');
 }
+function openPricing(){ $('pricingModal').hidden=false; document.body.style.overflow='hidden'; }
+function closePricing(){ $('pricingModal').hidden=true; document.body.style.overflow=''; }
 let games=[],bookings=[],chats=[],settings={},cat='All',editId=null,imgData='';
 let emailVerified=false;
 let cart=[];
@@ -501,7 +533,7 @@ function renderSite(){
       <h3 class="font-head font-bold text-xl leading-tight">${esc(g.name)}</h3>
       <p class="text-sm text-[#4a463f] mt-2">${esc(g.description)}</p>
       <p class="text-xs mt-3 text-[#6b665c]"><b class="text-ink">Includes:</b> ${esc((g.items||[]).join(', '))}</p>
-      <div class="mt-4 border-t border-[#eee9df] pt-4"><p class="font-head font-bold text-2xl">${inr(g.price)}<span class="text-xs font-normal text-[#6b665c]"> /day</span></p><p class="text-xs text-[#6b665c]">Deposit ${inr(g.deposit)} (refundable)</p></div>
+      <div class="mt-4 border-t border-[#eee9df] pt-4"><p class="font-head font-bold text-2xl">${inr(g.price)}<span class="text-xs font-normal text-[#6b665c]"> /day (24 Hours)</span></p><p class="text-xs text-[#6b665c]">Deposit ${inr(g.deposit)} (refundable) • <button onclick="openPricing()" class="underline font-semibold text-ink">Full Pricing →</button></p></div>
       <div class="flex gap-2 mt-4">${cartBtn}<button data-id="${esc(g.id)}" ${g.available?'':'disabled'} class="book flex-1 rounded-full py-3 text-sm ${g.available?'btn-ink':'bg-[#d9d3c7] text-[#6b665c] cursor-not-allowed'}">${g.available?'Book Now':'Currently unavailable'}</button></div>
     </div></article>`;
   }).join(''):'<p class="text-[#6b665c]">No games listed yet. Please check back soon.</p>';
