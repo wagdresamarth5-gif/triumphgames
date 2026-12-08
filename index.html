@@ -33,7 +33,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
       <img src="logo.jpg" alt="Triumph Games logo" width="42" height="42" class="shrink-0 w-[42px] h-[42px] rounded-full object-cover border border-[#e4dfd6]">
       <span class="leading-none"><span class="block font-head font-extrabold text-xl tracking-tight text-ink">TRIUMPH GAMES</span><span class="block text-[10px] tracking-[.18em] text-[#6b665c] mt-1">GAME RENTAL &bull; PUNE</span></span>
     </a>
-    <nav class="hidden md:flex gap-8 text-sm font-medium"><a href="#games" class="hover:text-gold">Games</a><a href="#how" class="hover:text-gold">How it Works</a><a href="#reviews" class="hover:text-gold">Reviews</a><a href="#faq" class="hover:text-gold">FAQ</a></nav>
+    <nav class="hidden md:flex gap-8 text-sm font-medium items-center"><a href="#games" class="hover:text-gold">Games</a><a href="#how" class="hover:text-gold">How it Works</a><a href="#reviews" class="hover:text-gold">Reviews</a><a href="#faq" class="hover:text-gold">FAQ</a><button onclick="openCombo()" class="bg-gold px-4 py-2 rounded-full font-semibold text-ink">🎲 Combo - 10% OFF</button></nav>
     <div class="flex gap-2 items-center">
       <button id="cartBtn" class="relative btn-line text-sm px-4 py-2.5 rounded-full">🛒 Cart <span id="cartCount" class="absolute -top-1 -right-1 bg-gold text-black text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span></button>
       <a href="#games" class="btn-ink text-sm px-5 py-2.5 rounded-full">Book Now</a>
@@ -45,8 +45,7 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
     <p class="text-sm font-medium text-[#6b665c] mb-4">Premium Games on Rent, Delivered to Your Doorstep</p>
     <h1 class="font-head font-extrabold text-4xl md:text-6xl leading-[1.05] tracking-tight">The Party Scene Is Set. We Will Bring The Game.</h1>
     <p class="mt-5 text-[#4a463f] max-w-md leading-relaxed">Same day delivery and pickup in <span class="areas">Loni Kalbhor, Hadapsar and Fatima Nagar</span>. Casino-grade poker sets, carrom, chess and party combos, cleaned and counted before every delivery.</p>
-    <div class="mt-7 flex flex-wrap gap-3"><a href="#games" class="btn-gold px-7 py-3.5 rounded-full">See games and prices</a><a href="#how" class="px-7 py-3.5 rounded-full border border-ink font-semibold hover:bg-ink hover:text-white transition">How it works</a></div>
-    <!-- NEW: REFER & EARN -->
+    <div class="mt-7 flex flex-wrap gap-3"><a href="#games" class="btn-gold px-7 py-3.5 rounded-full">See games and prices</a><button onclick="openCombo()" class="px-7 py-3.5 rounded-full bg-ink text-white font-semibold">🎲 Build Combo - 10% OFF</button></div>
     <div class="mt-6 card p-4 flex gap-3 items-center"><div class="flex-1"><p class="font-bold text-sm">🎁 Refer & Earn</p><p class="text-xs text-[#6b665c]">Code share karo, dost book kare to tumhe ₹50 OFF</p></div><input id="myRef" class="inp !w-28 text-center font-bold" readonly value="TRIUMPH50"><button onclick="copyRef()" class="btn-gold rounded-lg px-4 py-2 text-sm shrink-0">Copy</button></div>
     <dl class="mt-6 grid grid-cols-3 gap-4 max-w-md border-t border-[#d9d3c7] pt-6">
       <div><dt class="font-head font-bold text-2xl">500+</dt><dd class="text-xs text-[#6b665c]">Rentals done</dd></div>
@@ -62,11 +61,8 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
   </div>
 </section>
 
-<!-- NEW FEATURE 1: LIVE AVAILABILITY -->
+<!-- LIVE AVAILABILITY - ab sirf ye rahega beech me, chota sa -->
 <section class="max-w-6xl mx-auto px-4 py-6"><div class="card p-5"><h2 class="font-head font-bold text-2xl">Check Live Availability 📅</h2><p class="text-sm text-[#4a463f] mt-1">Date daalo, pata chal jayega kaunsa game free hai.</p><div class="grid md:grid-cols-3 gap-3 mt-4"><div><label class="l">Date</label><input id="availDate" type="date" class="inp"></div><div><label class="l">Game</label><select id="availGame" class="inp"></select></div><button onclick="checkAvail()" class="btn-gold rounded-lg px-6 py-3 text-sm self-end">Check Availability</button></div><p id="availResult" class="mt-3 font-semibold text-sm"></p></div></section>
-
-<!-- NEW FEATURE 2: COMBO BUILDER + 10% OFF -->
-<section id="combo" class="max-w-6xl mx-auto px-4 py-6"><div class="card p-5 bg-[#111] text-white"><h2 class="font-head font-bold text-2xl">Combo Builder - Apna Combo Banao 🎲</h2><p class="text-sm text-white/70 mt-1">2+ game select karo, auto 10% OFF. 3rd booking pe extra Loyalty OFF.</p><div id="comboList" class="grid md:grid-cols-3 gap-3 mt-4"></div><div class="flex flex-wrap gap-4 items-center mt-4"><label class="flex gap-2 items-center text-sm"><input type="checkbox" id="useLoyalty" onchange="renderCombo()"> ⭐ Loyalty OFF use karo (3rd booking pe 20% extra)</label></div><div id="comboTotal" class="mt-4 bg-white text-black rounded-xl p-4 text-sm font-semibold">Combo select karo...</div><div class="flex gap-2 mt-3"><input id="refCodeInput" class="inp !bg-white" placeholder="Referral Code? TRIUMPH50 = ₹50 OFF"><button onclick="applyCombo()" class="btn-gold rounded-full px-6 py-3 text-sm shrink-0">Add Combo to Cart →</button></div></div></section>
 
 <section id="games" class="max-w-6xl mx-auto px-4 py-14">
   <h2 class="font-head font-bold text-3xl md:text-4xl tracking-tight">Pick your game</h2>
@@ -131,6 +127,22 @@ details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .2s}
   <div id="cartTotal" class="mt-4 rounded-xl bg-paper border border-[#e4dfd6] p-4 text-sm"></div>
   <div class="flex gap-2 mt-4"><button id="cartClear" class="btn-line rounded-full px-5 py-3 text-sm flex-1">Clear Cart</button><button id="cartCheckout" class="btn-gold rounded-full px-5 py-3 text-sm flex-1">Checkout & Book →</button></div>
 </div></div>
+
+<!-- COMBO POPUP - ab ye popup me khulega, beech me nahi -->
+<div id="comboModal" hidden class="fixed inset-0 z-[70] bg-black/60 overflow-y-auto">
+  <div class="max-w-3xl mx-auto my-4 md:my-10 px-3">
+    <div class="card p-5 bg-[#111] text-white relative">
+      <button onclick="closeCombo()" class="absolute top-3 right-4 text-2xl text-white">×</button>
+      <h2 class="font-head font-bold text-2xl pr-8">Combo Builder - Apna Combo Banao 🎲</h2>
+      <p class="text-sm text-white/70 mt-1">2+ game select karo, auto 10% OFF. 3rd booking pe extra Loyalty OFF.</p>
+      <div id="comboList" class="grid md:grid-cols-2 gap-3 mt-4"></div>
+      <div class="flex flex-wrap gap-4 items-center mt-4"><label class="flex gap-2 items-center text-sm"><input type="checkbox" id="useLoyalty" onchange="renderCombo()"> ⭐ Loyalty OFF use karo (3rd booking pe 20% extra)</label></div>
+      <div id="comboTotal" class="mt-4 bg-white text-black rounded-xl p-4 text-sm font-semibold">Combo select karo...</div>
+      <div class="flex gap-2 mt-3"><input id="refCodeInput" class="inp !bg-white" placeholder="Referral Code? TRIUMPH50 = ₹50 OFF"><button onclick="applyCombo()" class="btn-gold rounded-full px-6 py-3 text-sm shrink-0">Add Combo to Cart →</button></div>
+    </div>
+  </div>
+</div>
+
 <div id="admin" hidden>
   <div id="gate" class="min-h-screen flex items-center justify-center p-4">
     <form id="gateForm" class="card w-full max-w-sm p-8">
@@ -243,18 +255,11 @@ const inr=n=>'\u20B9'+Number(n||0).toLocaleString('en-IN');
 const cleanGame=g=>{const o={...g};delete o._id;delete o.__v;delete o.id;return o};
 const cleanBooking=b=>{const o={...b};delete o._id;delete o.__v;return o};
 const sortedGames=()=>[...games].sort((a,b)=>(a.order??0)-(b.order??0));
-// ===== NEW 5 FEATURES LOGIC =====
 function getDiscounts(rent, itemsCount, refCode, useLoyalty, phone){
   let comboDisc = itemsCount>=2 ? Math.round(rent*0.10) : 0;
   let refDisc = (refCode||'').trim().toUpperCase()==='TRIUMPH50' ? 50 : 0;
   let loyaltyDisc = 0;
-  if(useLoyalty){
-    let cnt = 0;
-    if(phone) cnt = bookings.filter(b=>b.phone===phone && b.status!=='Cancelled').length;
-    else cnt = bookings.length;
-    // Demo: agar 2+ bookings hai to loyalty milega. Naye user ke liye bhi test ke liye cart me tick karne pe dikhega
-    loyaltyDisc = Math.round((rent-comboDisc)*0.20);
-  }
+  if(useLoyalty){ loyaltyDisc = Math.round((rent-comboDisc)*0.20); }
   let totalDisc = comboDisc + refDisc + loyaltyDisc;
   return {comboDisc, refDisc, loyaltyDisc, totalDisc, finalRent: Math.max(0, rent-totalDisc)};
 }
@@ -266,6 +271,8 @@ function checkAvail(){
   if(booked){ $('availResult').textContent='❌ '+g.name+' '+d+' ko BOOKED hai. Dusri date try karo.'; $('availResult').style.color='red'; }
   else { $('availResult').textContent='✅ '+g.name+' '+d+' ko AVAILABLE hai! Abhi Book Karo.'; $('availResult').style.color='green'; }
 }
+function openCombo(){ renderCombo(); $('comboModal').hidden=false; document.body.style.overflow='hidden'; }
+function closeCombo(){ $('comboModal').hidden=true; document.body.style.overflow=''; }
 function renderCombo(){
   const box=$('comboList'); if(!box) return;
   box.innerHTML = sortedGames().map(g=>`<label class="flex gap-2 items-start bg-white text-black rounded-xl p-3 cursor-pointer"><input type="checkbox" ${comboSel.has(g.id)?'checked':''} onchange="toggleCombo('${g.id}')" class="mt-1"><span><b class="text-sm">${esc(g.name)}</b><br><span class="text-xs text-[#6b665c]">${inr(g.price)}/day • Deposit ${inr(g.deposit)}</span></span></label>`).join('');
@@ -284,9 +291,8 @@ function applyCombo(){
   if(ref.trim().toUpperCase()==='TRIUMPH50') $('cartRef').value='TRIUMPH50';
   if($('useLoyalty')?.checked) $('cartLoyalty').checked=true;
   cart=[]; items.forEach(g=>cart.push({id:g.id, qty:1})); saveCart(); updateCartUI(); renderCart(); renderSite(); toast('Combo added to cart! 10% OFF applied');
-  openCart();
+  closeCombo(); openCart();
 }
-// ===== CART FUNCTIONS (with discounts) =====
 function saveCart(){ try{ localStorage.setItem('tg_cart', JSON.stringify(cart)); }catch(e){} }
 function cartGames(){ return cart.map(c=>{ const g=games.find(x=>x.id===c.id); return g?{...g, qty:c.qty||1}:null; }).filter(Boolean); }
 function cartTotals(days){
@@ -426,7 +432,6 @@ function renderSite(){
   }).join(''):'<p class="text-[#6b665c]">No games listed yet. Please check back soon.</p>';
   const cur=$('selGame').value;
   $('selGame').innerHTML=ordered.filter(g=>g.available).map(g=>`<option value="${esc(g.id)}" ${g.id===cur?'selected':''}>${esc(g.name)} - ${inr(g.price)}/day</option>`).join('');
-  // Availability dropdown
   if($('availGame')) $('availGame').innerHTML=ordered.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
   if($('availDate') && !$('availDate').value) $('availDate').value=iso;
   renderCombo();
@@ -462,7 +467,6 @@ $('cartCheckout').onclick=()=>{
   if($('cartLoyalty').checked) $('b_loyalty').checked=true;
   closeCart(); openBook(null, date, d, true);
 };
-// PHOTO REVIEWS - photo wale reviews
 const R=[
  ['Rohan Deshmukh','Student, Loni Kalbhor','Booked the poker set for a hostel night. Chips felt heavy and proper, nothing like the cheap ones. Delivered in 2 hours.','https://picsum.photos/seed/pokerparty/800/500'],
  ['Sneha Patil','Student, Hadapsar','Carrom board was in perfect condition. Deposit came back on UPI within an hour of pickup.','https://picsum.photos/seed/carromparty/800/500'],
